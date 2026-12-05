@@ -222,8 +222,11 @@ button:hover {
 #questionText,
 #answerText {
 
-    font-size: 1.15rem;
+    font-size: 1.5rem;
 
+    max-width: 700px;
+
+    margin: 0 auto;
 }
 
 img {
@@ -367,10 +370,30 @@ img {
 
     }
 
-    .card {
+	.card {
 
-        min-height: auto;
+		background: white;
 
-    }
+		border-radius: 10px;
+
+		padding: 20px;
+
+		box-shadow:
+			0 2px 8px rgba(0,0,0,0.15);
+
+		min-height: 180px;
+
+		max-width: 900px;
+
+		margin: 0 auto;
+
+		display: flex;
+
+		justify-content: center;
+
+		align-items: center;
+
+		flex-direction: column;
+	}
 
 }
