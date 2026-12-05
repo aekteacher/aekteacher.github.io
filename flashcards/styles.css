@@ -1,1 +1,198 @@
-body{font-family:Segoe UI,sans-serif;margin:0;background:#f4f6fb;text-align:center}header{background:#264653;color:#fff;padding:12px}.card{max-width:900px;margin:20px auto;padding:20px;background:#fff;border-radius:10px}.hidden{display:none}.dark{background:#111;color:#fff}.dark .card{background:#222}.progress{height:16px;background:#ddd}#progressBar{height:100%;width:0;background:#2a9d8f}img{max-width:100%;max-height:240px}#activeFilter{font-weight:bold;margin:8px}.empty{color:#c00}
+body {
+    font-family: Segoe UI, sans-serif;
+    margin: 0;
+    background: #f4f6fb;
+    text-align: center;
+}
+
+header {
+    background: #264653;
+    color: white;
+    padding: 12px;
+}
+
+.card {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.hidden {
+    display: none;
+}
+
+.dark {
+    background: #111;
+    color: white;
+}
+
+.dark .card {
+    background: #222;
+}
+
+.progress {
+    height: 16px;
+    background: #ddd;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: #2a9d8f;
+    transition: width 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    max-height: 320px;
+}
+
+#activeFilter {
+    font-weight: bold;
+    margin: 8px;
+}
+
+#progressText {
+    margin-top: 5px;
+    font-size: 0.9rem;
+}
+
+#emptyMessage {
+    color: #cc0000;
+    font-weight: bold;
+    margin: 10px;
+}
+
+/* ===== Ämneslista ===== */
+
+#subjectContainer {
+
+    max-width: 900px;
+    margin: 15px auto;
+    padding: 15px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,0.15);
+
+    text-align: left;
+}
+
+.dark #subjectContainer {
+    background: #222;
+}
+
+#subjectContainer h3 {
+
+    margin-top: 0;
+    text-align: center;
+}
+
+#subjectCheckboxes {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill,
+        minmax(180px,1fr));
+
+    gap: 8px;
+}
+
+#subjectCheckboxes label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 6px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+#subjectCheckboxes label:hover {
+
+    background:
+        rgba(42,157,143,0.12);
+}
+
+#subjectCheckboxes input[type="checkbox"] {
+
+    width: 18px;
+    height: 18px;
+
+    cursor: pointer;
+}
+
+/* ===== Verktygsrad ===== */
+
+.toolbar {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+button,
+select,
+input[type="text"] {
+
+    padding: 8px 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font-size: 1rem;
+}
+
+button {
+
+    cursor: pointer;
+    background: white;
+}
+
+button:hover {
+
+    background: #f1f1f1;
+}
+
+.dark button,
+.dark select,
+.dark input[type="text"] {
+
+    background: #333;
+    color: white;
+    border-color: #555;
+}
+
+/* ===== Kortknappar ===== */
+
+.card-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}

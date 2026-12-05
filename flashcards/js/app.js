@@ -68,6 +68,11 @@ const importProgress =
 const randomMode =
     document.getElementById("randomMode");
 
+const subjectCheckboxes =
+    document.getElementById(
+        "subjectCheckboxes"
+    );
+	
 let stats =
     load(
         "flashStats",
@@ -125,33 +130,100 @@ async function init() {
     const subjects =
         await loadSubjects();
 
-    subjects.forEach(subject => {
+	subjects.forEach(subject => {
 
-        const option =
-            document.createElement(
-                "option"
-            );
+		const label =
+			document.createElement(
+				"label"
+			);
 
-        option.value =
-            subject.id;
+		const checkbox =
+			document.createElement(
+				"input"
+			);
 
-        option.textContent =
-            subject.namn;
+		checkbox.type =
+			"checkbox";
 
-        subjectSelect.appendChild(
-            option
-        );
+		checkbox.value =
+			subject.id;
 
-    });
+		checkbox.className =
+			"subject-checkbox";
+
+		label.appendChild(
+			checkbox
+		);
+
+		label.append(
+			" " +
+			subject.namn
+		);
+
+		subjectCheckboxes.appendChild(
+			label
+		);
+
+		subjectCheckboxes.appendChild(
+			document.createElement(
+				"br"
+			)
+		);
+
+		checkbox.addEventListener(
+			"change",
+			loadSelectedSubjects
+		);
+
+	});
 
     if (subjects.length > 0) {
 
-        await loadSubject(
-            subjects[0].id
+		if (subjects.length > 0) {
+
+			const firstCheckbox =
+				document.querySelector(
+					".subject-checkbox"
+				);
+
+			firstCheckbox.checked =
+				true;
+
+			await loadSelectedSubjects();
+
+		}
+
+    }
+
+}
+
+async function loadSelectedSubjects() {
+
+    const selectedSubjects =
+        [...document.querySelectorAll(
+            ".subject-checkbox:checked"
+        )]
+        .map(cb => cb.value);
+
+    allCards = [];
+
+    for (
+        const subjectId
+        of selectedSubjects
+    ) {
+
+        const subjectCards =
+            await loadCards(
+                subjectId
+            );
+
+        allCards.push(
+            ...subjectCards
         );
 
     }
 
+    applyFilters();
 }
 
 async function loadSubject(id) {
@@ -508,11 +580,6 @@ document
 searchBox.oninput =
     applyFilters;
 
-subjectSelect.onchange =
-    event =>
-    loadSubject(
-        event.target.value
-    );
 
 darkBtn.onclick =
     () =>
@@ -588,5 +655,7 @@ if (randomMode) {
         };
 
 }
+
+
 
 init();
