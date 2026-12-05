@@ -9,9 +9,25 @@ m083;Vad är upprepade slumpförsök?;När samma slumpförsök genomförs flera 
 m084;Vad är ett träddiagram?;Ett diagram som visar alla möjliga utfall i ett eller flera slumpförsök och hur utfallen hänger samman.;;träddiagram.png;mate1,sannolikhet
 m085;Vad är oberoende händelser?;Händelser där sannolikheten för den ena händelsen inte påverkas av att den andra händelsen inträffar.;;;mate1,sannolikhet
 m086;Vad är beroende händelser?;Händelser där sannolikheten för en händelse påverkas av att en annan händelse redan har inträffat.;;;mate1,sannolikhet
-m087;Vad är en komplementhändelse?;Händelsen att något inte inträffar. Om sannolikheten för en händelse är $P(A)$ så är sannolikheten för komplementhändelsen $1-P(A)$.;;;mate1,sannolikhet
+m087;Vad innebär en komplementhändelse till händelse $A$?;Händelsen att $A$ inte inträffar. Om sannolikheten för en händelse är $P(A)$ så är sannolikheten för komplementhändelsen $1-P(A)$. Komplementhändelsen till $A$ brukar skrivas som $A^C$.;;;mate1,sannolikhet
 m088;Hur beräknas medelvärdet?;"$\text{<<Medelvärde>>}=\frac{\text{<<summan av alla värden>>}}{\text{<<antalet värden>>}}$.";;;mate1,sannolikhet,statistik
 m089;Hur beräknas relativ frekvens?;"$\text{<< Relativ frekvens >>}=\frac{\text{<< frekvens >>}}{\text{<< totalt antal observationer >>}}$.";;;mate1,sannolikhet,statistik
 m090;Hur beräknas sannolikheten för komplementhändelsen?;Om $A$ är vår händelse så är $A^C$ komplementhändelsen, "$P(\text{A^C})=1-P(A)$.";;;mate1,sannolikhet
 m091;Ge ett exempel på oberoende händelser.;Att kasta en tärning och sedan kasta samma tärning igen. Det första kastet påverkar inte det andra.;;;mate1,sannolikhet
 m092;Ge ett exempel på beroende händelser.;Att dra ett kort ur en kortlek utan återläggning och sedan dra ytterligare ett kort. Det första draget påverkar det andra eftersom det är färre kort i kortleken när du drar det andra kortet.;;;mate1,sannolikhet
+m106;Vad avses med ett slumpförsök inom sannolikhetsläran?;Ett försök där utfallet inte kan förutsägas med säkerhet i förväg, trots att alla möjliga utfall är kända.;;;mate1,statistik
+m107;Vad kallas ett enskilt möjligt resultat av ett slumpförsök?;Utfall;;;mate1,sannolikhet
+m108;Vad representerar begreppet utfallsrum i ett slumpförsök?;Mängden av samtliga möjliga utfall för ett slumpförsök.;;;mate1,sannolikhet
+m109;Vad är en händelse inom sannolikhetsteorin?;En delmängd av utfallsrummet som består av ett eller flera utfall.;;;mate1,sannolikhet
+m110;Hur skiljer sig beroende händelser från oberoende händelser?;Vid beroende händelser påverkas sannolikheten för efterföljande utfall av vad som inträffade i det första steget.;;;mate1,sannolikhet
+ma111;Vad är det huvudsakliga syftet med att använda ett träddiagram inom sannolikhetsläran?;Att strukturera och åskådliggöra utfall och sannolikheter vid slumpförsök i flera steg.;;;mate1,sannolikhet
+m112;Vad händer med den relativa frekvensen för en händelse när antalet upprepade slumpförsök blir mycket stort?;Den relativa frekvensen stabiliseras och närmar sig den teoretiska sannolikheten för händelsen.;;;mate1,statistik
+m113;Varför föredras ofta median framför medelvärde när ett datamaterial innehåller extrema uteliggare?;Medianen påverkas inte av enstaka extrema värden, till skillnad från medelvärdet som kan bli missvisande.;;;mate1,statistik
+m114;Vad är det primära syftet med ett lägesmått inom statistiken?;Att beskriva var tyngdpunkten eller centrum för ett datamaterial ligger med hjälp av ett enda representativt värde.;;;mate1,statistik
+m115;Vilket lägesmått identifierar det observationsvärde som förekommer flest gånger i ett datamaterial?;Typvärde.;;;mate1,statistik
+m116;Vad beskriver begreppet korrelation mellan två variabler?;Styrkan och riktningen i det linjära eller statistiska sambandet mellan variablerna.;;;mate1,statistik
+m117;Vad innebär en negativ korrelation mellan två variabler $x$ och $y$?;Att när värdet på variabel $x$ ökar, tenderar värdet på variabel $y$ att minska.;;;mate1,statistik
+m118;Varför innebär en stark korrelation mellan två variabler inte nödvändigtvis att det finns ett kausalt samband?;Korrelation visar endast att variablerna samvarierar, medan kausalitet kräver ett direkt orsakssamband (samvariationen kan beror på en tredje, bakomliggande faktor).;;;mate1,statistik
+m119;Vilket av spridningsdiagrammen nedan visar den starkaste korrelationen mellan $x$ och $y$?;Diagram D (punkterna ligger mest samlade längs en rät linje, vilket visar minst spridning och därmed starkast korrelation).;korrelation.jpg;;mate1,statistik
+m120;Vad innebär det i statistiska sammanhang att ett resultat är statistiskt signifikant?;Att resultatet är så tydligt att det med stor sannolikhet inte har uppstått på grund av ren slump.;;;mate1,statistik
+m121;Vad innebär ett urvalsfel vid en statistisk undersökning?;En felkälla som uppstår när den undersökta gruppen (urvalet) inte är representativ för hela den population man vill draga slutsatser om.;;;mate1,statistik
