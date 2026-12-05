@@ -5,11 +5,11 @@ m031;Vad är en variabel?;En bokstav som representerar ett okänt eller varieran
 m032;Vad är en variabelterm?;En term som innehåller en variabel, till exempel $4x$ eller $-2y$.;;;mate1,funktioner
 m033;Vad är en konstantterm?;En term utan variabel, till exempel 7 i uttrycket $3x+7$.;;;mate1,funktioner
 m034;Vad är en konstant?;Ett fast värde som inte förändras, till exempel talet 5 eller bokstaven $a$.;;;mate1,funktioner
-m057;Hur tolkar vi riktningskoefficienten k?;Om $k>0$ är funktionen växande. Om $k<0$ är funktionen avtagande. Om $k=0$ är grafen horisontell.;;;mate1,funktioner
-m058;Vad betyder att en funktion är växande?;När x ökar så ökar även $f(x)$.;;;mate1,funktioner
+m057;Hur tolkar vi riktningskoefficienten $k$?;Om $k>0$ är funktionen växande. Om $k<0$ är funktionen avtagande. Om $k=0$ är grafen horisontell.;;;mate1,funktioner
+m058;Vad betyder att en funktion är växande?;När $x$ ökar så ökar även $f(x)$.;;;mate1,funktioner
 m059;Beskriv en linjär funktion.;$y=kx+m$ där $k$ är linjens lutning och $m$ är där linjen skär y-axeln.;;;mate1,funktioner
-m060;Vad är definitionsmängd?;De tillåtna värdena på den oberoende variabeln. De värden vi kan sätta in i funktionen.;;;mate1,funktioner
-m061;Vad är värdemängd?;De värden som funktionen kan få när vi använder alla värden från definitionsmängden.;;;mate1,funktioner
+m060;Vad är definitionsmängd?;De tillåtna värdena på den oberoende variabeln. De värden vi kan sätta in i funktionen. Definitionsmängden för funktionen $f(x)$ kan exempelvis skrivas som $D_f: 0<x<3$;;;mate1,funktioner
+m061;Vad är värdemängd?;De värden som funktionen kan få när vi använder alla värden från definitionsmängden. Värdemängden för fuktionen $f(x)$ kan (exempelvis) skrivas som $V_f: -2<=f(x)<12$;;;mate1,funktioner
 m062;Hur avgör vi om två räta linjer är parallella?;Två olika räta linjer är parallella om de har samma riktningskoefficient. Alltså $k_1=k_2$.;;;mate1,funktioner
 m063;Hur avgör vi om två räta linjer är vinkelräta?;Två linjer är vinkelräta om vinkeln mellan dem är 90°. Då gäller att $k_1 \cdot k_2=-1$.;;;mate1,funktioner
 m064;Vad är vertikaltestet?;Om varje vertikal linje skär grafen i högst en punkt är grafen en funktion.;;;mate1,funktioner
@@ -25,3 +25,4 @@ m073;Vad är en beroende variabel?;En beroende variabel är den variabel vars v�
 m074;Vad är en funktion?;En funktion är en regel som till varje värde på den oberoende variabeln tilldelar exakt ett värde på den beroende variabeln.;;;mate1,funktioner
 m075;Hur ritar vi att en ändpunkt är med i grafen?;En fylld cirkel.;;;mate1,funktioner
 m076;Hur ritar vi att en ändpunkt inte är med i grafen?;En tom cirkel.;;;mate1,funktioner
+m093;Hur bestämmer vi riktningskoefficienten ($k$ i räta linjens ekvation) algebraiskt?;Om vi har två punkter (eller kan enkelt läsa av två punkter från en graf) så kan den skrivas som $k=\inc y/\in x$.;;kDeltayDeltax.png;mate1,funktioner
