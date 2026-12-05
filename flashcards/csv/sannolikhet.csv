@@ -12,7 +12,7 @@ m086;Vad är beroende händelser?;Händelser där sannolikheten för en händels
 m087;Vad innebär en komplementhändelse till händelse $A$?;Händelsen att $A$ inte inträffar. Om sannolikheten för en händelse är $P(A)$ så är sannolikheten för komplementhändelsen $1-P(A)$. Komplementhändelsen till $A$ brukar skrivas som $A^C$.;;;mate1,sannolikhet
 m088;Hur beräknas medelvärdet?;"$\text{<<Medelvärde>>}=\frac{\text{<<summan av alla värden>>}}{\text{<<antalet värden>>}}$.";;;mate1,sannolikhet,statistik
 m089;Hur beräknas relativ frekvens?;"$\text{<< Relativ frekvens >>}=\frac{\text{<< frekvens >>}}{\text{<< totalt antal observationer >>}}$.";;;mate1,sannolikhet,statistik
-m090;Hur beräknas sannolikheten för komplementhändelsen?;Om $A$ är vår händelse så är $A^C$ komplementhändelsen, "$P(\text{A^C})=1-P(A)$.";;;mate1,sannolikhet
+m090;Hur beräknas sannolikheten för komplementhändelsen?;Om $A$ är vår händelse så är $A^C$ komplementhändelsen, $P(A^C)=1-P(A)$.;;;mate1,sannolikhet
 m091;Ge ett exempel på oberoende händelser.;Att kasta en tärning och sedan kasta samma tärning igen. Det första kastet påverkar inte det andra.;;;mate1,sannolikhet
 m092;Ge ett exempel på beroende händelser.;Att dra ett kort ur en kortlek utan återläggning och sedan dra ytterligare ett kort. Det första draget påverkar det andra eftersom det är färre kort i kortleken när du drar det andra kortet.;;;mate1,sannolikhet
 m106;Vad avses med ett slumpförsök inom sannolikhetsläran?;Ett försök där utfallet inte kan förutsägas med säkerhet i förväg, trots att alla möjliga utfall är kända.;;;mate1,statistik
