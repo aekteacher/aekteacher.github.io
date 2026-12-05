@@ -1,7 +1,7 @@
 id;question;answer;questionImage;answerImage;tags
 
 m030;Vad är en koefficient?;Talet som multipliceras med en variabel, till exempel 3 i $3x$.;;;mate1,funktioner
-m031;Vad är en variabel?;En bokstav som representerar ett okänt eller varierande värde, till exempel x eller y.;;;mate1,funktioner
+m031;Vad är en variabel?;En bokstav som representerar ett okänt eller varierande värde, till exempel $x$ eller $y$.;;;mate1,funktioner
 m032;Vad är en variabelterm?;En term som innehåller en variabel, till exempel $4x$ eller $-2y$.;;;mate1,funktioner
 m033;Vad är en konstantterm?;En term utan variabel, till exempel 7 i uttrycket $3x+7$.;;;mate1,funktioner
 m034;Vad är en konstant?;Ett fast värde som inte förändras, till exempel talet 5 eller bokstaven $a$.;;;mate1,funktioner
@@ -25,8 +25,8 @@ m073;Vad är en beroende variabel?;En beroende variabel är den variabel vars v�
 m074;Vad är en funktion?;En funktion är en regel som till varje värde på den oberoende variabeln tilldelar exakt ett värde på den beroende variabeln.;;;mate1,funktioner
 m075;Hur ritar vi att en ändpunkt är med i grafen?;En fylld cirkel.;;;mate1,funktioner
 m076;Hur ritar vi att en ändpunkt inte är med i grafen?;En tom cirkel.;;;mate1,funktioner
-m093;Hur bestämmer vi riktningskoefficienten ($k$ i räta linjens ekvation) algebraiskt?;Om vi har två punkter (eller kan enkelt läsa av två punkter från en graf) så kan den skrivas som $k=\inc y/\in x$.;;kDeltayDeltax.png;mate1,funktioner
-m094;Om riktningskoefficienten $k$ är skriven i bråkform, hur kan du använda den för att rita grafen om du känner till en punkt på linjen;Eftersom $k=\inc y/\inc x$ anger nämnaren hur många steg du ska gå i $x$-led och täljaren hur många steg du ska gå i $y$-led. Utgå från en känd punkt på linjen och flytta $\inc x$ steg åt höger och $\inc y$ steg uppåt (eller nedåt om täljaren är negativ) för att hitta nästa punkt på linjen.;;kDeltayDeltax.png;mate1,funktioner
+m093;Hur bestämmer vi riktningskoefficienten ($k$ i räta linjens ekvation) algebraiskt?;Om vi har två punkter (eller kan enkelt läsa av två punkter från en graf) så kan den skrivas som $k=\Delta y/\Delta x$.;;kDeltayDeltax.png;mate1,funktioner
+m094;Om riktningskoefficienten $k$ är skriven i bråkform, hur kan du använda den för att rita grafen om du känner till en punkt på linjen;Eftersom $k=\inc y/\inc x$ anger nämnaren hur många steg du ska gå i $x$-led och täljaren hur många steg du ska gå i $y$-led. Utgå från en känd punkt på linjen och flytta $\Delta x$ steg åt höger och $\Delta y$ steg uppåt (eller nedåt om täljaren är negativ) för att hitta nästa punkt på linjen.;;kDeltayDeltax.png;mate1,funktioner
 m095;Vad är enpunktsformeln?;Enpuntformeln är $y-y_0=k(x-x_0)$ och används för att bestämma räta linjens ekvation om du vet riktningskoefficieten, $k$, och en punkt $(x_1, y_1)$ som linjer skär.;;;mate1,funktioner
 m096;Vad innebär det matematiskt att en variabel $y$ är en funktion av $x$, vilket betecknas $y=f(x)$?;Det innebär ett samband där varje tillåtet $x$-värde (indata) ger exakt ett bestämt $y$-värde (utdata).;;;mate1,funktioner
 m097;I funktionsnotationen $f(a)=b$, vad representerar $a$ respektive $b$?;$a$ representerar funktionsargumentet/indata ($x$-värdet) och $b$ representerar det motsvarande funktionsvärdet ($y$-värdet).;;;mate1,funktioner
