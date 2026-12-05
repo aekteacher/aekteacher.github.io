@@ -20,27 +20,15 @@ header {
 
 }
 
-.card {
-
-    max-width: 900px;
-
-    margin: 20px auto;
-
-    padding: 20px;
-
-    background: white;
-
-    border-radius: 10px;
-
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-
-}
-
 .hidden {
 
     display: none;
 
 }
+
+/* =========================
+   MÖRKT LÄGE
+   ========================= */
 
 .dark {
 
@@ -55,6 +43,67 @@ header {
     background: #222;
 
 }
+
+.dark #subjectContainer {
+
+    background: #222;
+
+    color: white;
+
+}
+
+.dark button,
+.dark input[type="text"] {
+
+    background: #333;
+
+    color: white;
+
+    border-color: #555;
+
+}
+
+/* =========================
+   FILTER OCH STATUS
+   ========================= */
+
+#activeFilter {
+
+    font-weight: bold;
+
+    margin: 8px;
+
+}
+
+#progressText {
+
+    margin: 10px;
+
+    font-size: 0.9rem;
+
+}
+
+#emptyMessage {
+
+    color: #cc0000;
+
+    font-weight: bold;
+
+    margin: 10px;
+
+}
+
+.stats {
+
+    margin: 15px;
+
+    font-size: 1.1rem;
+
+}
+
+/* =========================
+   PROGRESSBAR
+   ========================= */
 
 .progress {
 
@@ -76,137 +125,17 @@ header {
 
 }
 
-img {
-
-    max-width: 100%;
-
-    max-height: 320px;
-
-}
-
-#activeFilter {
-
-    font-weight: bold;
-
-    margin: 8px;
-
-}
-
-#progressText {
-
-    margin-top: 5px;
-
-    font-size: 0.9rem;
-
-}
-
-#emptyMessage {
-
-    color: #cc0000;
-
-    font-weight: bold;
-
-    margin: 10px;
-
-}
-
-/* ===== Ämneslista ===== */
-
-#subjectContainer {
-
-    max-width: 900px;
-
-    margin: 15px auto;
-
-    padding: 15px;
-
-    background: white;
-
-    color: #222;
-
-    border-radius: 10px;
-
-    box-shadow:
-        0 2px 8px rgba(0,0,0,0.15);
-
-    text-align: left;
-
-}
-
-.dark #subjectContainer {
-
-    background: #222;
-
-    color: white;
-
-}
-
-#subjectContainer h3 {
-
-    margin-top: 0;
-
-    text-align: center;
-
-    color: inherit;
-
-}
-
-#subjectCheckboxes {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(auto-fill,
-        minmax(180px,1fr));
-
-    gap: 8px;
-
-}
-
-#subjectCheckboxes label {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-    padding: 6px;
-
-    border-radius: 6px;
-
-    cursor: pointer;
-
-    color: inherit;
-
-}
-
-#subjectCheckboxes label:hover {
-
-    background:
-        rgba(42,157,143,0.12);
-
-}
-
-#subjectCheckboxes input[type="checkbox"] {
-
-    width: 18px;
-
-    height: 18px;
-
-    cursor: pointer;
-
-}
-
-/* ===== Verktygsrad ===== */
+/* =========================
+   TOPPRAD
+   ========================= */
 
 .toolbar {
 
     display: flex;
 
-    flex-wrap: wrap;
-
     justify-content: center;
+
+    flex-wrap: wrap;
 
     gap: 8px;
 
@@ -215,7 +144,6 @@ img {
 }
 
 button,
-select,
 input[type="text"] {
 
     padding: 8px 12px;
@@ -238,23 +166,79 @@ button {
 
 button:hover {
 
-    background: #f1f1f1;
+    background: #f2f2f2;
 
 }
 
-.dark button,
-.dark select,
-.dark input[type="text"] {
+/* =========================
+   HUVUDLAYOUT
+   ========================= */
 
-    background: #333;
+.mainLayout {
 
-    color: white;
+    display: flex;
 
-    border-color: #555;
+    align-items: flex-start;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    max-width: 1500px;
+
+    margin: 20px auto;
+
+    padding: 0 15px;
 
 }
 
-/* ===== Kortknappar ===== */
+/* =========================
+   KORTDEL
+   ========================= */
+
+.cardSection {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.card {
+
+    background: white;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,0.15);
+
+    min-height: 550px;
+
+}
+
+#questionText,
+#answerText {
+
+    font-size: 1.15rem;
+
+}
+
+img {
+
+    max-width: 100%;
+
+    max-height: 320px;
+
+    margin-bottom: 15px;
+
+}
+
+/* =========================
+   KNAPPRAD UNDER KORT
+   ========================= */
 
 .buttonBar {
 
@@ -262,10 +246,131 @@ button:hover {
 
     justify-content: center;
 
+    align-items: center;
+
     flex-wrap: wrap;
 
     gap: 10px;
 
+    margin-top: 15px;
+
     margin-bottom: 20px;
+
+}
+
+/* =========================
+   ÄMNESLISTA
+   ========================= */
+
+#subjectContainer {
+
+    width: 320px;
+
+    flex-shrink: 0;
+
+    background: white;
+
+    color: #222;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,0.15);
+
+    text-align: left;
+
+    max-height: 75vh;
+
+    overflow-y: auto;
+
+}
+
+#subjectContainer h3 {
+
+    text-align: center;
+
+    margin-top: 0;
+
+    color: inherit;
+
+}
+
+#subjectCheckboxes {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+#subjectCheckboxes label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 6px;
+
+    border-radius: 6px;
+
+    color: inherit;
+
+    cursor: pointer;
+
+}
+
+#subjectCheckboxes label:hover {
+
+    background:
+        rgba(
+            42,
+            157,
+            143,
+            0.12
+        );
+
+}
+
+#subjectCheckboxes input[type="checkbox"] {
+
+    width: 18px;
+
+    height: 18px;
+
+    cursor: pointer;
+
+}
+
+/* =========================
+   MOBIL
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .mainLayout {
+
+        flex-direction: column;
+
+    }
+
+    #subjectContainer {
+
+        width: auto;
+
+        max-height: none;
+
+    }
+
+    .card {
+
+        min-height: auto;
+
+    }
 
 }

@@ -20,59 +20,81 @@ from "./importExport.js";
 
 let allCards = [];
 let cards = [];
-
 let studyQueue = [];
 
 let current = 0;
 let studiedCount = 0;
 
 const activeFilter =
-    document.getElementById("activeFilter");
+    document.getElementById(
+        "activeFilter"
+    );
 
 const searchBox =
-    document.getElementById("searchBox");
-
-const subjectSelect =
-    document.getElementById("subjectSelect");
-
-const emptyMessage =
-    document.getElementById("emptyMessage");
-
-const progressBar =
-    document.getElementById("progressBar");
-
-const progressText =
-    document.getElementById("progressText");
-
-const front =
-    document.getElementById("front");
-
-const back =
-    document.getElementById("back");
-
-const correctElement =
-    document.getElementById("correct");
-
-const wrongElement =
-    document.getElementById("wrong");
-
-const darkBtn =
-    document.getElementById("darkBtn");
-
-const exportBtn =
-    document.getElementById("exportBtn");
-
-const importProgress =
-    document.getElementById("importProgress");
-
-const randomMode =
-    document.getElementById("randomMode");
+    document.getElementById(
+        "searchBox"
+    );
 
 const subjectCheckboxes =
     document.getElementById(
         "subjectCheckboxes"
     );
-	
+
+const emptyMessage =
+    document.getElementById(
+        "emptyMessage"
+    );
+
+const progressBar =
+    document.getElementById(
+        "progressBar"
+    );
+
+const progressText =
+    document.getElementById(
+        "progressText"
+    );
+
+const front =
+    document.getElementById(
+        "front"
+    );
+
+const back =
+    document.getElementById(
+        "back"
+    );
+
+const correctElement =
+    document.getElementById(
+        "correct"
+    );
+
+const wrongElement =
+    document.getElementById(
+        "wrong"
+    );
+
+const darkBtn =
+    document.getElementById(
+        "darkBtn"
+    );
+
+const exportBtn =
+    document.getElementById(
+        "exportBtn"
+    );
+
+const importProgress =
+    document.getElementById(
+        "importProgress"
+    );
+
+const randomMode =
+    document.getElementById(
+        "randomMode"
+    );
+
 let stats =
     load(
         "flashStats",
@@ -94,15 +116,6 @@ let failed =
         []
     );
 
-/**
- * Hämtar taggar från URL.
- *
- * Exempel:
- * ?tag=1,funktioner
- *
- * returnerar:
- * ["1","funktioner"]
- */
 function getTagFilter() {
 
     const params =
@@ -130,68 +143,58 @@ async function init() {
     const subjects =
         await loadSubjects();
 
-	subjects.forEach(subject => {
+    subjects.forEach(subject => {
 
-		const label =
-			document.createElement(
-				"label"
-			);
+        const label =
+            document.createElement(
+                "label"
+            );
 
-		const checkbox =
-			document.createElement(
-				"input"
-			);
+        const checkbox =
+            document.createElement(
+                "input"
+            );
 
-		checkbox.type =
-			"checkbox";
+        checkbox.type =
+            "checkbox";
 
-		checkbox.value =
-			subject.id;
+        checkbox.value =
+            subject.id;
 
-		checkbox.className =
-			"subject-checkbox";
+        checkbox.className =
+            "subject-checkbox";
 
-		label.appendChild(
-			checkbox
-		);
+        label.appendChild(
+            checkbox
+        );
 
-		label.append(
-			" " +
-			subject.namn
-		);
+        label.append(
+            " " +
+            subject.namn
+        );
 
-		subjectCheckboxes.appendChild(
-			label
-		);
+        subjectCheckboxes.appendChild(
+            label
+        );
 
-		subjectCheckboxes.appendChild(
-			document.createElement(
-				"br"
-			)
-		);
+        checkbox.addEventListener(
+            "change",
+            loadSelectedSubjects
+        );
 
-		checkbox.addEventListener(
-			"change",
-			loadSelectedSubjects
-		);
+    });
 
-	});
+    const firstCheckbox =
+        document.querySelector(
+            ".subject-checkbox"
+        );
 
-    if (subjects.length > 0) {
+    if (firstCheckbox) {
 
-		if (subjects.length > 0) {
+        firstCheckbox.checked =
+            true;
 
-			const firstCheckbox =
-				document.querySelector(
-					".subject-checkbox"
-				);
-
-			firstCheckbox.checked =
-				true;
-
-			await loadSelectedSubjects();
-
-		}
+        await loadSelectedSubjects();
 
     }
 
@@ -199,39 +202,36 @@ async function init() {
 
 async function loadSelectedSubjects() {
 
-    const selectedSubjects =
-        [...document.querySelectorAll(
-            ".subject-checkbox:checked"
-        )]
-        .map(cb => cb.value);
-
-    allCards = [];
-
-    for (
-        const subjectId
-        of selectedSubjects
-    ) {
-
-        const subjectCards =
-            await loadCards(
-                subjectId
-            );
-
-        allCards.push(
-            ...subjectCards
-        );
-
-    }
-
-    applyFilters();
-}
-
-async function loadSubject(id) {
-
     try {
 
-        allCards =
-            await loadCards(id);
+        const selectedSubjects =
+
+            [...document.querySelectorAll(
+                ".subject-checkbox:checked"
+            )]
+
+            .map(
+                checkbox =>
+                checkbox.value
+            );
+
+        allCards = [];
+
+        for (
+            const subjectId
+            of selectedSubjects
+        ) {
+
+            const subjectCards =
+                await loadCards(
+                    subjectId
+                );
+
+            allCards.push(
+                ...subjectCards
+            );
+
+        }
 
         applyFilters();
 
@@ -270,8 +270,8 @@ function createStudyQueue() {
 
             const j =
                 Math.floor(
-                    Math.random()
-                    * (i + 1)
+                    Math.random() *
+                    (i + 1)
                 );
 
             [
@@ -296,12 +296,8 @@ function createStudyQueue() {
     current = 0;
     studiedCount = 0;
 
-    if (progressBar) {
-
-        progressBar.style.width =
-            "0%";
-
-    }
+    progressBar.style.width =
+        "0%";
 
 }
 
@@ -312,7 +308,9 @@ function applyFilters() {
     const selectedTags =
         getTagFilter();
 
-    if (selectedTags.length > 0) {
+    if (
+        selectedTags.length > 0
+    ) {
 
         cards =
             cards.filter(card => {
@@ -395,7 +393,6 @@ function show() {
     );
 
     if (
-        !studyQueue ||
         studyQueue.length === 0
     ) {
 
@@ -403,12 +400,8 @@ function show() {
             "hidden"
         );
 
-        if (progressBar) {
-
-            progressBar.style.width =
-                "0%";
-
-        }
+        progressBar.style.width =
+            "0%";
 
         return;
 
@@ -433,15 +426,11 @@ function show() {
             * 100
         ) + "%";
 
-    if (progressText) {
-
-        progressText.textContent =
-            `${Math.min(
-                studiedCount,
-                studyQueue.length
-            )} / ${studyQueue.length}`;
-
-    }
+    progressText.textContent =
+        `${Math.min(
+            studiedCount,
+            studyQueue.length
+        )} / ${studyQueue.length}`;
 
     correctElement.textContent =
         stats.correct;
@@ -580,7 +569,6 @@ document
 searchBox.oninput =
     applyFilters;
 
-
 darkBtn.onclick =
     () =>
     document.body.classList.toggle(
@@ -602,9 +590,7 @@ importProgress.onchange =
             event.target.files[0];
 
         if (!file) {
-
             return;
-
         }
 
         const reader =
@@ -655,7 +641,5 @@ if (randomMode) {
         };
 
 }
-
-
 
 init();

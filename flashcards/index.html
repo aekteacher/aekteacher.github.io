@@ -6,7 +6,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Flashcards V4.2</title>
+    <title>Flashcards V5</title>
 
     <link rel="stylesheet"
           href="styles.css">
@@ -36,16 +36,6 @@
     <div id="activeFilter"></div>
 
     <div class="toolbar">
-
-        <div id="subjectContainer">
-
-            <h3>Ämnen</h3>
-
-            <div id="subjectCheckboxes">
-
-            </div>
-
-        </div>
 
         <input
             type="text"
@@ -111,65 +101,91 @@
 
 </div>
 
-<div class="card">
+<div class="mainLayout">
 
-    <div id="front">
+    <div class="cardSection">
 
-        <img
-            id="questionImage"
-            class="hidden"
-            alt="Frågebild">
+        <div class="card">
 
-        <div id="questionText"></div>
+            <!-- FRAMSIDA -->
+
+            <div id="front">
+
+                <img
+                    id="questionImage"
+                    class="hidden"
+                    alt="Frågebild">
+
+                <div id="questionText"></div>
+
+            </div>
+
+            <!-- BAKSIDA -->
+
+            <div id="back"
+                 class="hidden">
+
+                <img
+                    id="answerImage"
+                    class="hidden"
+                    alt="Svarsbild">
+
+                <div id="answerText"></div>
+
+            </div>
+
+        </div>
+
+        <div class="buttonBar">
+
+            <button id="flipBtn">
+                Visa svar
+            </button>
+
+            <button id="favCurrentBtn">
+                ⭐ Svårt kort
+            </button>
+
+            <button id="correctBtn">
+                ✅ Rätt
+            </button>
+
+            <button id="wrongBtn">
+                ❌ Fel
+            </button>
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    id="randomMode">
+
+                Slumpa nästa fråga
+
+            </label>
+
+        </div>
 
     </div>
 
-    <div id="back"
-         class="hidden">
+    <aside id="subjectContainer">
 
-        <img
-            id="answerImage"
-            class="hidden"
-            alt="Svarsbild">
+        <h3>Ämnen</h3>
 
-        <div id="answerText"></div>
+        <div id="subjectCheckboxes">
 
-    </div>
+            <!-- Fylls automatiskt från index.json -->
 
-</div>
+        </div>
 
-<div class="buttonBar">
-
-    <button id="flipBtn">
-        Visa svar
-    </button>
-
-    <button id="favCurrentBtn">
-        ⭐ Svårt kort
-    </button>
-
-    <button id="correctBtn">
-        ✅ Rätt
-    </button>
-
-    <button id="wrongBtn">
-        ❌ Fel
-    </button>
-
-    <label>
-
-        <input
-            type="checkbox"
-            id="randomMode">
-
-        Slumpa nästa fråga
-
-    </label>
+    </aside>
 
 </div>
 
-<script type="module"
-        src="js/app.js"></script>
+<script
+    type="module"
+    src="js/app.js">
+</script>
 
 </body>
 
