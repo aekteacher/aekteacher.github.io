@@ -37,7 +37,15 @@
 
     <div class="toolbar">
 
-        <select id="subjectSelect"></select>
+        <div id="subjectContainer">
+
+            <h3>Ämnen</h3>
+
+            <div id="subjectCheckboxes">
+
+            </div>
+
+        </div>
 
         <input
             type="text"
@@ -82,6 +90,8 @@
 
 </div>
 
+<div id="progressText"></div>
+
 <div id="emptyMessage"
      class="hidden">
 
@@ -103,8 +113,6 @@
 
 <div class="card">
 
-    <!-- FRAMSIDA -->
-
     <div id="front">
 
         <img
@@ -115,8 +123,6 @@
         <div id="questionText"></div>
 
     </div>
-
-    <!-- BAKSIDA -->
 
     <div id="back"
          class="hidden">
@@ -149,14 +155,17 @@
     <button id="wrongBtn">
         ❌ Fel
     </button>
-<label>
-    <input
-        type="checkbox"
-        id="randomMode">
-    Slumpa nästa fråga
-</label>
 
-<div id="progressText"></div>
+    <label>
+
+        <input
+            type="checkbox"
+            id="randomMode">
+
+        Slumpa nästa fråga
+
+    </label>
+
 </div>
 
 <script type="module"
