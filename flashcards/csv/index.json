@@ -1,1 +1,6 @@
-[{"id":"matematik","namn":"Matematik"},{"id":"trigonometri","namn":"Trigonometri"}]
+[
+	{"id":"aritmetik","namn":"Aritmetik"},
+	{"id":"funktioner","namn":"Funktioner"},
+	{"id":"trigonometri","namn":"Trigonometri"},
+	{"id":"sannolikhet","namn":"Sannolikhet"}
+]
