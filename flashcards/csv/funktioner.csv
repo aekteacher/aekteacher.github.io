@@ -8,13 +8,13 @@ m034;Vad är en konstant?;Ett fast värde som inte förändras, till exempel tal
 m057;Hur tolkar vi riktningskoefficienten $k$?;Om $k>0$ är funktionen växande. Om $k<0$ är funktionen avtagande. Om $k=0$ är grafen horisontell.;;;mate1,funktioner
 m058;Vad betyder att en funktion är växande?;När $x$ ökar så ökar även $f(x)$.;;;mate1,funktioner
 m059;Beskriv en linjär funktion.;$y=kx+m$ där $k$ är linjens lutning och $m$ är där linjen skär y-axeln.;;;mate1,funktioner
-m060;Vad är definitionsmängd?;De tillåtna värdena på den oberoende variabeln. De värden vi kan sätta in i funktionen. Definitionsmängden för funktionen $f(x)$ kan exempelvis skrivas som $D_f: 0<x<3$;;;mate1,funktioner
-m061;Vad är värdemängd?;De värden som funktionen kan få när vi använder alla värden från definitionsmängden. Värdemängden för fuktionen $f(x)$ kan (exempelvis) skrivas som $V_f: -2<=f(x)<12$;;;mate1,funktioner
+m060;Vad är definitionsmängd?;De tillåtna värdena på den oberoende variabeln. De värden vi kan sätta in i funktionen (indata). Definitionsmängden för funktionen $f(x)$ kan exempelvis skrivas som $D_f: 0<x<3$;;;mate1,funktioner
+m061;Vad är värdemängd?;De värden som funktionen kan få när vi använder alla värden från definitionsmängden (utdata). Värdemängden för fuktionen $f(x)$ kan (exempelvis) skrivas som $V_f: -2<=f(x)<12$;;;mate1,funktioner
 m062;Hur avgör vi om två räta linjer är parallella?;Två olika räta linjer är parallella om de har samma riktningskoefficient. Alltså $k_1=k_2$.;;;mate1,funktioner
 m063;Hur avgör vi om två räta linjer är vinkelräta?;Två linjer är vinkelräta om vinkeln mellan dem är 90°. Då gäller att $k_1 \cdot k_2=-1$.;;;mate1,funktioner
 m064;Vad är vertikaltestet?;Om varje vertikal linje skär grafen i högst en punkt är grafen en funktion.;;;mate1,funktioner
-m065;Vilka fyra sätt har vi för att representera en funktion?;Graf, funktionsuttryck, beskrivning med ord och värdetabell.;;;mate1,funktioner
-m066;Vad är en exponentialfunktion?;$f(x)=C\cdot a^x$ där $a>0$.;;;mate1,funktioner
+m065;Vilka fyra sätt har vi för att representera en funktion?;Ord (beskrivning i text), värdetabell, graf (i ett koordinatsystem) och funktionsuttryck (algebraisk formel).;;;mate1,funktioner
+m066;Vad är en exponentialfunktion?;$f(x)=C\cdot a^x$ där $a>0, a\neq1$.;;;mate1,funktioner
 m067;Hur ser en exponentialfunktion ut när $a>1$?;Funktionen växer.;;;mate1,funktioner
 m068;Hur ser en exponentialfunktion ut när $0<a<1$?;Funktionen avtar hela tiden men korsar inte x-axeln.;;;mate1,funktioner
 m069;Vad är en potensfunktion?;$f(x)=a\cdot x^p$ där $a\neq0$.;;;mate1,funktioner
@@ -26,3 +26,15 @@ m074;Vad är en funktion?;En funktion är en regel som till varje värde på den
 m075;Hur ritar vi att en ändpunkt är med i grafen?;En fylld cirkel.;;;mate1,funktioner
 m076;Hur ritar vi att en ändpunkt inte är med i grafen?;En tom cirkel.;;;mate1,funktioner
 m093;Hur bestämmer vi riktningskoefficienten ($k$ i räta linjens ekvation) algebraiskt?;Om vi har två punkter (eller kan enkelt läsa av två punkter från en graf) så kan den skrivas som $k=\inc y/\in x$.;;kDeltayDeltax.png;mate1,funktioner
+m094;Om riktningskoefficienten $k$ är skriven i bråkform, hur kan du använda den för att rita grafen om du känner till en punkt på linjen;Eftersom $k=\inc y/\inc x$ anger nämnaren hur många steg du ska gå i $x$-led och täljaren hur många steg du ska gå i $y$-led. Utgå från en känd punkt på linjen och flytta $\inc x$ steg åt höger och $\inc y$ steg uppåt (eller nedåt om täljaren är negativ) för att hitta nästa punkt på linjen.;;kDeltayDeltax.png;mate1,funktioner
+m095;Vad är enpunktsformeln?;Enpuntformeln är $y-y_0=k(x-x_0)$ och används för att bestämma räta linjens ekvation om du vet riktningskoefficieten, $k$, och en punkt $(x_1, y_1)$ som linjer skär.;;;mate1,funktioner
+m096;Vad innebär det matematiskt att en variabel $y$ är en funktion av $x$, vilket betecknas $y=f(x)$?;Det innebär ett samband där varje tillåtet $x$-värde (indata) ger exakt ett bestämt $y$-värde (utdata).;;;mate1,funktioner
+m097;I funktionsnotationen $f(a)=b$, vad representerar $a$ respektive $b$?;$a$ representerar funktionsargumentet/indata ($x$-värdet) och $b$ representerar det motsvarande funktionsvärdet ($y$-värdet).;;;mate1,funktioner
+m098;Vad kallas basen $a$ i en exponentialfunktion $f(x)=C\cdot a^x$, och vad beskriver den?;Den kallas förändringsfaktor och beskriver den relativa (procentuella) förändringen för varje ökning med en enhet i $x$.;;;mate1,funktioner
+m099;Vad representerar konstanten $C$ i en exponentialfunktion $f(x)=C\cdot a^x$?;Funktionens startvärde, vilket är lika med skärningspunkten med $y$-axeln där $x=0$.;;;mate1,funktioner
+m100;Hur skiljer sig ändringstakten åt mellan en linjär funktion och en exponentialfunktion?;En linjär funktion har en konstant absolut ändringstakt (lika stor ökning/minskning i konstant antal enheter), medan en exponentialfunktion har en konstant procentuell ändringstakt.;;;mate1,funktioner
+m101;Vad motsvarar den grafiska lösningen till ekvationen $f(x)=a$?;$x$-koordinaten för den punkt där funktionens graf $y=f(x)$ skär den horisontella linjen $y=a$.;;;mate1,funktioner
+m102;Vad avses med en funktions nollställe?;Det $x$-värde för vilket funktionsvärdet blir noll, det vill säga där $f(x)=0$ (där grafen skär $x$-axeln).;;;mate1,funktioner
+m103;Om en funktion uppges ha definitionsmängden $−5≤x≤6$, vad innebär detta för grafens utsträckning längs $x$-axeln?;Grafen är endast ritad och giltig för $x$-värden från och med −5 till och med 6.;;;mate1,funktioner
+m104;Om en funktion har värdemängden $−2≤f(x)≤4$, vad beskriver detta om funktionsvärdena?;Funktionens minsta värde ($y$-värde) är −2 och dess största värde är 4.;;;mate1,funktioner
+m105;Om en linjär funktion $f(x)=kx+m$ beskriver totalkostnaden $y$ som funktion av antalet körda mil $x$, vad uttrycker konstanterna $k$ och $m$ i detta sammanhang?;$k$-värdet är den rörliga kostnaden per mil, och $m$-värdet är den fasta grundkostnaden.;;;mate1,funktioner
