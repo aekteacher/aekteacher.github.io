@@ -18,7 +18,7 @@ function signed(a) {
         ? `\\left(${fmt(a)}\\right)`
         : fmt(a);
 }
-function polynomial(a,b,c){return `\\left(${fmt(a)}\\right) x^2+(${fmt(b)})x+(${fmt(c)})=0`}
+function polynomial(a,b,c){return `\\left(${fmt(a)}\\right) x^2+\\left(${fmt(b)}\\right) x+\\left(${fmt(c)}\\right) =0`}
 function makePower(level){
  const base=R(2,8), forward=Math.random()<.5;
  if(forward){const a=R(0,level===1?5:8),b=R(0,level===1?5:8),op=pick(['mul','div','power']);
@@ -52,10 +52,15 @@ let a=value(level,true),b,c,answer,explain;
  return {name:'Andragradsekvationer',q:polynomial(a,b,c),answer,explain};
 }
 function makeSystem(level){
- const kind=pick(['unique','none','many']);let a,b,d,e,c,f,answer,explain;
+ const kind=pick(['unique','unique','unique','unique','none','many']);
+ let a,b,d,e,c,f,answer,explain;
  if(kind==='unique'){
-   let det;do{a=value(level);b=value(level);d=value(level);e=value(level);det=sub(mul(a,e),mul(b,d))}while(det.n===0);
-   const x=value(level),y=value(level);c=add(mul(a,y),mul(b,x));f=add(mul(d,y),mul(e,x));
+   let det;do{a=value(level);b=value(level);
+   d=value(level);e=value(level);
+   det=sub(mul(a,e),mul(b,d))}while(det.n===0);
+   const x=value(level),y=value(level);
+   c=add(mul(a,y),mul(b,x));
+   f=add(mul(d,y),mul(e,x));
    answer = `\\begin{cases}
     x=${fmt(x)} \\\\
     y=${fmt(y)}
