@@ -123,28 +123,94 @@ function makePower(level) {
     // Nivå 3: två obekanta exponenter.
     if (level === 3) {
 
-        const a = R(1, 5);
-        const b = R(1, 5);
+    // Välj två olika primtal.
+    const primes = [2, 3, 5, 7];
 
-        // 6^a * 3^x = 2^y
-        // Ger x = -a och y = a.
-        const x = -a;
-        const y = a;
+    const p = pick(primes);
+    const q = pick(
+        primes.filter(prime => prime !== p)
+    );
 
-        return {
-            name: "Potenslagar – två obekanta",
+    // Sammansatt bas: p^u * q^v
+    const u = R(1, 3);
+    const v = R(1, 3);
 
-            q: `6^{${a}}\\cdot3^x=2^y`,
+    const combinedBase = (p ** u) * (q ** v);
 
-            answer: `x=${x},\\quad y=${y}`,
+    // Känd exponent
+    const a = R(-4, 5);
 
-            explain:
-                `Skriv 6 som 2\\cdot3. ` +
-                `Då får vi 2^${a}\\cdot3^{${a}+x}=2^y. ` +
-                `För heltalsexponenter krävs ` +
-                `x=${x} och y=${y}.`
-        };
+    // Extra känd exponent på höger sida
+    const extra = R(-3, 3);
+
+    // Välj en av flera uppgiftstyper.
+    const type = R(1, 4);
+
+    let question;
+    let x;
+    let y;
+
+    if (type === 1) {
+
+        // (p^u q^v)^a * q^x = p^y
+        x = -v * a;
+        y = u * a;
+
+        question =
+            `${combinedBase}^{${a}}` +
+            `\\cdot${q}^{x}=${p}^{y}`;
+
+    } else if (type === 2) {
+
+        // (p^u q^v)^a * p^x = q^y
+        x = -u * a;
+        y = v * a;
+
+        question =
+            `${combinedBase}^{${a}}` +
+            `\\cdot${p}^{x}=${q}^{y}`;
+
+    } else if (type === 3) {
+
+        // (p^u q^v)^a * p^x = q^y * p^extra
+        x = extra - u * a;
+        y = v * a;
+
+        question =
+            `${combinedBase}^{${a}}` +
+            `\\cdot${p}^{x}=` +
+            `${q}^{y}\\cdot${p}^{${extra}}`;
+
+    } else {
+
+        // (p^u q^v)^a * q^x = p^y * q^extra
+        x = extra - v * a;
+        y = u * a;
+
+        question =
+            `${combinedBase}^{${a}}` +
+            `\\cdot${q}^{x}=` +
+            `${p}^{y}\\cdot${q}^{${extra}}`;
     }
+
+    return {
+        name: "Potenslagar – två obekanta",
+
+        q: question,
+
+        answer:
+            `\\begin{cases}` +
+            `x=${x}\\\\` +
+            `y=${y}` +
+            `\\end{cases}`,
+
+        explain:
+            `Primtalsfaktorisera ${combinedBase} ` +
+            `som ${p}^{${u}}\\cdot${q}^{${v}}. ` +
+            `Jämför sedan exponenterna för ` +
+            `${p} och ${q} var för sig.`
+    };
+}
 
     // Nivå 5: olika baser som är potenser
     // av samma grundtal.
