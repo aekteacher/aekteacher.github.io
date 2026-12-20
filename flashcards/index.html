@@ -1,206 +1,197 @@
 <!DOCTYPE html>
 <html lang="sv">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport"
+			  content="width=device-width, initial-scale=1.0">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+		<title>Flashcards V5</title>
 
-    <title>Flashcards V5</title>
+		<link rel="stylesheet" href="css/base.css">
+		<link rel="stylesheet" href="css/flashcards.css">
 
-	<link rel="stylesheet" href="css/base.css">
-	<link rel="stylesheet" href="css/flashcards.css">
+		<script src="lib/papaparse.min.js"></script>
 
-    <script src="lib/papaparse.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+		<script>
+			MathJax = {
+				tex: {
+					inlineMath: [['$', '$']]
+				}
+			};
+		</script>
+		
+		<script src="lib/mathjax/es5/tex-chtml.js"></script>
+	</head>
+	<body>
+		<header>
 
-    <script>
-        MathJax = {
-            tex: {
-                inlineMath: [['$', '$']]
-            }
-        };
-    </script>
-	
-	<script src="lib/mathjax/es5/tex-chtml.js"></script>
-    
+			<h1>📚 Flashcards</h1>
 
-</head>
+			<div id="activeFilter"></div>
 
-<body>
+			<div class="toolbar">
 
-<header>
+				<input
+					type="text"
+					id="searchBox"
+					placeholder="Sök kort...">
 
-    <h1>📚 Flashcards</h1>
+				<button id="darkBtn">
+					🌙 Mörkt läge
+				</button>
 
-    <div id="activeFilter"></div>
+				<button id="favoritesBtn">
+					⭐ Favoriter
+				</button>
 
-    <div class="toolbar">
+				<button id="failedBtn">
+					❌ Felaktiga
+				</button>
 
-        <input
-            type="text"
-            id="searchBox"
-            placeholder="Sök kort...">
+				<button id="exportBtn">
+					📥 Exportera
+				</button>
 
-        <button id="darkBtn">
-            🌙 Mörkt läge
-        </button>
+				<label class="uploadButton">
 
-        <button id="favoritesBtn">
-            ⭐ Favoriter
-        </button>
+					📤 Importera
 
-        <button id="failedBtn">
-            ❌ Felaktiga
-        </button>
+					<input
+						type="file"
+						id="importProgress"
+						accept=".json"
+						hidden>
 
-        <button id="exportBtn">
-            📥 Exportera
-        </button>
+				</label>
 
-        <label class="uploadButton">
+			</div>
 
-            📤 Importera
+		</header>
 
-            <input
-                type="file"
-                id="importProgress"
-                accept=".json"
-                hidden>
+		<div class="progress">
+			<div id="progressBar"></div>
+		</div>
 
-        </label>
+		<div id="progressText"></div>
 
-    </div>
+		<div id="emptyMessage"
+			 class="hidden">
 
-</header>
+			Inga kort matchar aktuellt filter.
 
-<div class="progress">
+		</div>
 
-    <div id="progressBar"></div>
+		<div class="stats">
 
-</div>
+			✅ Rätt:
+			<span id="correct">0</span>
 
-<div id="progressText"></div>
+			&nbsp;&nbsp;
 
-<div id="emptyMessage"
-     class="hidden">
+			❌ Fel:
+			<span id="wrong">0</span>
 
-    Inga kort matchar aktuellt filter.
+		</div>
 
-</div>
+		<div class="mainLayout">
 
-<div class="stats">
+			<aside id="subjectContainer">
 
-    ✅ Rätt:
-    <span id="correct">0</span>
+				<h3>Ämnen</h3>
 
-    &nbsp;&nbsp;
+				<div id="subjectCheckboxes">
 
-    ❌ Fel:
-    <span id="wrong">0</span>
+					<!-- Fylls automatiskt från index.json -->
 
-</div>
+				</div>
 
-<div class="mainLayout">
+			</aside>
 
-    <aside id="subjectContainer">
 
-        <h3>Ämnen</h3>
+			<div class="cardSection">
 
-        <div id="subjectCheckboxes">
+				<div class="card">
 
-            <!-- Fylls automatiskt från index.json -->
+					<!-- FRAMSIDA -->
 
-        </div>
+					<div id="front">
 
-    </aside>
+						<img
+							id="questionImage"
+							class="hidden"
+							alt="Frågebild">
 
+						<div id="questionText"></div>
 
-    <div class="cardSection">
+					</div>
 
-        <div class="card">
+					<!-- BAKSIDA -->
 
-            <!-- FRAMSIDA -->
+					<div id="back"
+						 class="hidden">
 
-            <div id="front">
+						<img
+							id="answerImage"
+							class="hidden"
+							alt="Svarsbild">
 
-                <img
-                    id="questionImage"
-                    class="hidden"
-                    alt="Frågebild">
+						<div id="answerText"></div>
 
-                <div id="questionText"></div>
+					</div>
 
-            </div>
+				</div>
 
-            <!-- BAKSIDA -->
+				<div class="buttonBar">
 
-            <div id="back"
-                 class="hidden">
+					<button id="flipBtn">
+						Visa svar
+					</button>
 
-                <img
-                    id="answerImage"
-                    class="hidden"
-                    alt="Svarsbild">
+					<button id="favCurrentBtn">
+						⭐ Svårt kort
+					</button>
 
-                <div id="answerText"></div>
+					<button id="correctBtn">
+						✅ Rätt
+					</button>
 
-            </div>
+					<button id="wrongBtn">
+						❌ Fel
+					</button>
 
-        </div>
+					<label>
 
-        <div class="buttonBar">
+						<input
+							type="checkbox"
+							id="randomMode">
 
-            <button id="flipBtn">
-                Visa svar
-            </button>
+						Slumpa nästa fråga
 
-            <button id="favCurrentBtn">
-                ⭐ Svårt kort
-            </button>
+					</label>
 
-            <button id="correctBtn">
-                ✅ Rätt
-            </button>
+				</div>
 
-            <button id="wrongBtn">
-                ❌ Fel
-            </button>
+			</div>
 
-            <label>
+		</div>
 
-                <input
-                    type="checkbox"
-                    id="randomMode">
+		<script
+			type="module"
+			src="js/app.js">
+		</script>
 
-                Slumpa nästa fråga
-
-            </label>
-
-        </div>
-
-    </div>
-
-</div>
-
-<script
-    type="module"
-    src="js/app.js">
-</script>
-
-<footer class="library-credit">
-    <small>
-        Matematiska uttryck visas med
-        <a href="https://www.mathjax.org/"
-           target="_blank"
-           rel="noopener noreferrer">
-            MathJax
-        </a>,
-        licensierat under Apache License 2.0.
-    </small>
-</footer>
-
-</body>
-
+		<footer class="library-credit">
+			<small>
+				Matematiska uttryck visas med
+				<a href="https://www.mathjax.org/"
+				   target="_blank"
+				   rel="noopener noreferrer">
+					MathJax
+				</a>,
+				licensierat under Apache License 2.0.
+			</small>
+		</footer>
+	</body>
 </html>
