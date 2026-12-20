@@ -11,8 +11,19 @@ const eq=(a,b)=>a.n===b.n&&a.d===b.d;
 const z=rat(0);
 const R=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
 const pick=a=>a[R(0,a.length-1)];
-function value(level,nonzero=false){let a;do{let d=level<=2?1:level===3?R(1,9):R(1,24);let n=R(level===1?0:-12,12);a=rat(n,d)}while(nonzero&&a.n===0);return a}
-function fmt(a){return a.d===1?String(a.n):`\\frac{${a.n}}{${a.d}}`}
+
+function value(level,nonzero=false){let a;
+	do{
+		let d=level<=2?1:level===3?R(1,9):R(1,24);
+		let n=R(level===1?0:-12,12);a=rat(n,d)
+	}while(nonzero&&a.n===0);
+	return a
+}
+
+function fmt(a){
+	return a.d===1?String(a.n):`\\frac{${a.n}}{${a.d}}`
+}
+
 function signed(a) {
     return a.n < 0
         ? `\\left(${fmt(a)}\\right)`
@@ -64,13 +75,13 @@ function polynomial(a, b, c) {
 }
 
 function makePower(level){
- const base=R(2,8), forward=Math.random()<.5;
- if(forward){const a=R(0,level===1?5:8),b=R(0,level===1?5:8),op=pick(['mul','div','power']);
- if(op==='mul')return {name:'Potenslagar',q:`${base}^{${a}}\\cdot ${base}^{${b}}=\\ ?`,answer:`${base}^{${a+b}}`,explain:`Exponenterna adderas: ${a}+${b}=${a+b}.`};
- if(op==='div')return {name:'Potenslagar',q:`\\frac{${base}^{${a}}}{${base}^{${b}}}=\\ ?`,answer:`${base}^{${a-b}}`,explain:`Exponenterna subtraheras: ${a}-${b}=${a-b}.`};
- return {name:'Potenslagar',q:`(${base}^{${a}})^{${b}}=\\ ?`,answer:`${base}^{${a*b}}`,explain:'Multiplicera exponenterna.'};}
- const a=R(0,5),b=R(0,5),m=R(level===1?0:-5,6),target=a*m+b;
- return {name:'Potenslagar – bestäm exponenten',q:`(${base}^{${a}})^m\\cdot ${base}^{${b}}=${base}^{${target}}`,answer:`m=${a===0?'\\text{se förklaring}':fmt(rat(m))}`,explain:a===0?`Eftersom första faktorn är 1 är varje m en lösning om ${b}=${target}.`:`${a}m+${b}=${target}, alltså m=${m}.`};
+	const base=R(2,8), forward=Math.random()<.5;
+	if(forward){const a=R(0,level===1?5:8),b=R(0,level===1?5:8),op=pick(['mul','div','power']);
+	if(op==='mul')return {name:'Potenslagar',q:`${base}^{${a}}\\cdot ${base}^{${b}}=\\ ?`,answer:`${base}^{${a+b}}`,explain:`Exponenterna adderas: ${a}+${b}=${a+b}.`};
+	if(op==='div')return {name:'Potenslagar',q:`\\frac{${base}^{${a}}}{${base}^{${b}}}=\\ ?`,answer:`${base}^{${a-b}}`,explain:`Exponenterna subtraheras: ${a}-${b}=${a-b}.`};
+	return {name:'Potenslagar',q:`(${base}^{${a}})^{${b}}=\\ ?`,answer:`${base}^{${a*b}}`,explain:'Multiplicera exponenterna.'};	}
+	const a=R(0,5),b=R(0,5),m=R(level===1?0:-5,6),target=a*m+b;
+	return {name:'Potenslagar – bestäm exponenten',q:`(${base}^{${a}})^m\\cdot ${base}^{${b}}=${base}^{${target}}`,answer:`m=${a===0?'\\text{se förklaring}':fmt(rat(m))}`,explain:a===0?`Eftersom första faktorn är 1 är varje m en lösning om ${b}=${target}.`:`${a}m+${b}=${target}, alltså m=${m}.`};
 }
 
 function makeQuadratic(level){
