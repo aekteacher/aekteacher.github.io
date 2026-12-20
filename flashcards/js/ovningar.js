@@ -43,7 +43,11 @@ function makeSystem(level){
  if(kind==='unique'){
    let det;do{a=value(level);b=value(level);d=value(level);e=value(level);det=sub(mul(a,e),mul(b,d))}while(det.n===0);
    const x=value(level),y=value(level);c=add(mul(a,y),mul(b,x));f=add(mul(d,y),mul(e,x));
-   answer=`x=${fmt(x)},\\quad y=${fmt(y)}`;explain='Eliminera en variabel eller använd substitution.';
+   answer = `\\begin{cases}
+    x=${fmt(x)} \\\\
+    y=${fmt(y)}
+\\end{cases}`;
+   explain='Eliminera en variabel eller använd substitution.';
  }else{
    do{a=value(level);b=value(level)}while(a.n===0&&b.n===0);
    const k=value(level,true);d=mul(k,a);e=mul(k,b);c=value(level);
@@ -55,8 +59,8 @@ function makeSystem(level){
 }
 let count=0,problem=null;
 function typeset(){if(window.MathJax?.typesetPromise){MathJax.typesetClear?.([$('problem'),$('solution')]);MathJax.typesetPromise([$('problem'),$('solution')]).catch(console.error)}}
-function next(){const topics=[...document.querySelectorAll('input[name="topic"]:checked')].map(x=>x.value);if(!topics.length){$('notice').textContent='Markera minst ett område.';return} $('notice').textContent='';const level=Number($('level').value);const t=pick(topics);problem=t==='potens'?makePower(level):t==='andragrad'?makeQuadratic(level):makeSystem(level);$('category').textContent=problem.name;$('problem').textContent=`\\(${problem.q}\\)`;$('solution').hidden=true;$('solution').textContent='';$('hint').textContent='Lös uppgiften på papper innan du visar facit.';$('counter').textContent=`Genererade uppgifter: ${++count}`;typeset()}
+function next(){const topics=[...document.querySelectorAll('input[name="topic"]:checked')].map(x=>x.value);if(!topics.length){$('notice').textContent='Markera minst ett område.';return} $('notice').textContent='';const level=Number($('level').value);const t=pick(topics);problem=t==='potens'?makePower(level):t==='andragrad'?makeQuadratic(level):makeSystem(level);$('category').textContent=problem.name;$('problem').textContent=`\\[${problem.q}\\]`;$('solution').hidden=true;$('solution').textContent='';$('hint').textContent='Lös uppgiften på papper innan du visar facit.';$('counter').textContent=`Genererade uppgifter: ${++count}`;typeset()}
 $('next').addEventListener('click',next);
-$('reveal').addEventListener('click',()=>{if(!problem)return;$('solution').hidden=false;$('solution').textContent=`Facit: \\(${problem.answer}\\)  ${problem.explain}`;typeset()});
+$('reveal').addEventListener('click',()=>{if(!problem)return;$('solution').hidden=false;$('solution').textContent=`Facit: \\[${problem.answer}\\]  ${problem.explain}`;typeset()});
 document.querySelectorAll('input[name="topic"],#level').forEach(x=>x.addEventListener('change',next));
 next();
