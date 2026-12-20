@@ -987,47 +987,73 @@ function makeLogarithm(level) {
 
     if (level === 3) {
 
-        const type = R(1, 3);
+		// Slumpa en av fyra uppgiftstyper.
+		const type = R(1, 4);
 
-        const a = positiveValue(true);
-        const b = positiveValue(true);
+		// Positiva rationella tal.
+		const a = positiveValue(true);
+		const b = positiveValue(true);
 
-        if (type === 1) {
+		// Addition av logaritmer.
+		if (type === 1) {
 
-            const result = mul(a, b);
+			const result = mul(a, b);
 
-            return task(
-                `${log(show(a))}+${log(show(b))}=${log("x")}`,
-                `x=${show(result)}`,
-                "Multiplicera argumenten och förkorta bråket."
-            );
-        }
+			return task(
+				`${log(show(a))}+${log(show(b))}=${log("x")}`,
+				`x=${show(result)}`,
+				"Multiplicera argumenten och förkorta bråket."
+			);
+		}
 
-        if (type === 2) {
+		// Subtraktion av logaritmer.
+		if (type === 2) {
 
-            const result = div(a, b);
+			const result = div(a, b);
 
-            return task(
-                `${log(show(a))}-${log(show(b))}=${log("x")}`,
-                `x=${show(result)}`,
-                "Dividera argumenten och förkorta bråket."
-            );
-        }
+			return task(
+				`${log(show(a))}-${log(show(b))}=${log("x")}`,
+				`x=${show(result)}`,
+				"Dividera argumenten och förkorta bråket."
+			);
+		}
 
-        // log(a) = x log(b)
-        // Välj x som ett heltal och bygg a = b^x.
-        const n = R(1, 3);
+		// Potenslagen: bestäm exponenten x.
+		if (type === 3) {
 
-        const numerator = b.n ** n;
-        const denominator = b.d ** n;
-        const powered = rat(numerator, denominator);
+			const n = R(2, 4);
 
-        return task(
-            `${log(show(powered))}=x${log(show(b))}`,
-            `x=${n}`,
-            "Använd potenslagen och jämför koefficienterna."
-        );
-    }
+			const powered = rat(
+				b.n ** n,
+				b.d ** n
+			);
+
+			return task(
+				`${log(show(powered))}=x${log(show(b))}`,
+				`x=${n}`,
+				"Använd potenslagen för logaritmer."
+			);
+		}
+
+		// Potenslagen: bestäm argumentet x.
+		// n*log(x) = log(a)
+		const n = R(2, 3);
+
+		// Välj ett rationellt värde för x.
+		const x = positiveValue(true);
+
+		// Konstruera högerledet x^n.
+		const powered = rat(
+			x.n ** n,
+			x.d ** n
+		);
+
+		return task(
+			`${n}${log("x")}=${log(show(powered))}`,
+			`x=${show(x)}`,
+			"Använd potenslagen och ta sedan den positiva n:te roten."
+		);
+	}
 
     /* =========================================
        NIVÅ 4: FLERSTEGSEKVATIONER
