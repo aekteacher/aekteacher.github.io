@@ -1180,7 +1180,7 @@ function makeLogarithm(level) {
 
 if (level === 5) {
 
-	const type = R(1, 5);
+	const type = R(1, 4);
 
 	if (type === 1) {
 
@@ -1216,8 +1216,7 @@ if (level === 5) {
 		);
 	}
 	
-	// Typ 4: log((ax+b)^2)-log(c)=log(d)
-	// Typ 4: log_b((ax+c)^2) - log_b(d) = log_b(e)
+	// Typ 4: log_b((ax+c)^2) - log_b(d) = log_b(d)
 	if (type === 4) {
 
 		// Välj koefficienter för ett linjärt uttryck.
