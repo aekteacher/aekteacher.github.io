@@ -381,16 +381,27 @@ function makeSystem(level){
 	}
 	return {name:'Linjära ekvationssystem',q:`\\begin{cases}${fmt(a)}y+${fmt(b)}x=${fmt(c)}\\\\${fmt(d)}y+${fmt(e)}x=${fmt(f)}\\end{cases}`,answer,explain};
 }
+
 let count=0,problem=null;
-function typeset(){if(window.MathJax?.typesetPromise){MathJax.typesetClear?.([$('problem'),$('solution')]);
-MathJax.typesetPromise([$('problem'),$('solution')]).catch(console.error)}}
-function next(){const topics=[...document.querySelectorAll('input[name="topic"]:checked')].map(x=>x.value);
-if(!topics.length){$('notice').textContent='Markera minst ett område.';
-return} $('notice').textContent='';
-const level=Number($('level').value);
-const t=pick(topics);problem=t==='potens'?makePower(level):t==='andragrad'?makeQuadratic(level):makeSystem(level);
-$('category').textContent=problem.name;
-$('problem').textContent=`\\[${problem.q}\\]`;
+
+function typeset(){
+	if(window.MathJax?.typesetPromise){
+		MathJax.typesetClear?.([$('problem'),$('solution')]);
+		MathJax.typesetPromise([$('problem'),$('solution')]).catch(console.error)
+	}
+}
+
+function next(){
+	const topics=[...document.querySelectorAll('input[name="topic"]:checked')].map(x=>x.value);
+	if(!topics.length){
+		$('notice').textContent='Markera minst ett område.';
+		return
+	} 
+	$('notice').textContent='';
+	const level=Number($('level').value);
+	const t=pick(topics);problem=t==='potens'?makePower(level):t==='andragrad'?makeQuadratic(level):makeSystem(level);
+	$('category').textContent=problem.name;
+	$('problem').textContent=`\\[${problem.q}\\]`;
 $('solution').hidden=true;$('solution').textContent='';
 $('hint').textContent='Lös uppgiften på papper innan du kollar på facit.';$('counter').textContent=`Genererade uppgifter: ${++count}`;typeset()}
 $('next').addEventListener('click',next);
