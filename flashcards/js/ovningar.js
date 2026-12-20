@@ -29,12 +29,12 @@ function makeQuadratic(level){
  const kind=pick(['two','double','none']);let a=value(level,true),b,c,answer,explain;
  if(kind==='none'){
    b=value(level);const t=value(level,true);c=add(div(mul(b,b),mul(rat(4),a)),mul(a,mul(t,t)));
-   answer='\\text{Inga reella lösningar}';explain='Diskriminanten är negativ.';
+   answer='\\text{Inga reella lösningar.}';explain='Diskriminanten är negativ.';
  }else{
    const r=value(level),s=kind==='double'?r:value(level);
    b=neg(mul(a,add(r,s)));c=mul(a,mul(r,s));
    answer=eq(r,s)?`x=${fmt(r)}`:`x=${fmt(r)}\\quad\\text{eller}\\quad x=${fmt(s)}`;
-   explain=`Faktorisera: $a(x-r)(x-s)=0$, med r=${fmt(r)} och s=${fmt(s)}.`;
+   explain = `Faktorisera: \\(a(x-r)(x-s)=0\\), med \\(r=${fmt(r)}\\) och \\(s=${fmt(s)}\\).`;
  }
  return {name:'Andragradsekvationer',q:polynomial(a,b,c),answer,explain};
 }

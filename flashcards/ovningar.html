@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Procedurträning i matematik</title><link rel="stylesheet" href="ovningar.css"><script>
 window.MathJax = {
-    tex: { displayMath: [['\\[', '\\]'], ['$$', '$$']] }
+    tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+    }
 };
 </script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="js/ovningar.js"></script></head><body><header><h1>Procedurträning i matematik</h1><p>Välj ett eller flera områden och svårighetsgrad. Lös uppgiften och kontrollera ditt svar.</p><a href="index.html">Till flashcards</a></header><main><aside><h2>Områden</h2><label><input type="checkbox" name="topic" value="potens" checked> Potenslagar</label><label><input type="checkbox" name="topic" value="andragrad" checked> Andragradsekvationer</label><label><input type="checkbox" name="topic" value="system" checked> Ekvationssystem</label><h2>Svårighetsgrad</h2><select id="level"><option value="1">1 – positiva heltal och 0</option><option value="2">2 – heltal</option><option value="3">3 – rationella tal, nämnare 1–9</option><option value="4">4 – rationella tal</option><option value="5" disabled>5 – kommer senare</option></select><p id="notice" role="status"></p></aside><section class="workspace"><p id="category"></p><div id="problem" aria-live="polite"></div><p id="hint"></p><div class="actions"><button id="reveal">Visa facit</button><button id="next">Nästa uppgift</button></div><div id="solution" hidden></div><p id="counter"></p></section></main></body></html>
