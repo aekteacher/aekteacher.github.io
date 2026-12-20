@@ -1258,19 +1258,20 @@ if (level === 5) {
 		);
 	}
 	    // Typ 5: Kombinera potenslagen och kvotlagen
-    // med andra logaritmbaser.
+		// med andra logaritmbaser.
 
-    const n = R(1, 3);
-    const a = base ** R(1, 3);
-    const b = base ** R(1, 3);
+		const n = R(1, 3);
+		const a = base ** R(1, 3);
+		const b = base ** R(1, 3);
 
-    const result = rat(a ** n, b);
+		const result = rat(a ** n, b);
 
-    return task(
-        `${n}${log(a, base)}-${log(b, base)}=${log("x", base)}`,
-        `x=${fmt(result)}`,
-        "Använd potenslagen och kvotlagen för att bestämma x."
-    );
+		return task(
+			`${n}${log(a, base)}-${log(b, base)}=${log("x", base)}`,
+			`x=${fmt(result)}`,
+			"Använd potenslagen och kvotlagen för att bestämma x."
+		);
+	}
 }
 
 /* =========================================================
