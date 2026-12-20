@@ -1,5 +1,4 @@
 id;question;answer;questionImage;answerImage;tags
-
 m030;Vad är en koefficient?;Talet som multipliceras med en variabel, till exempel 3 i $3x$.;;;mate1,funktioner
 m031;Vad är en variabel?;En bokstav som representerar ett okänt eller varierande värde, till exempel $x$ eller $y$.;;;mate1,funktioner
 m032;Vad är en variabelterm?;En term som innehåller en variabel, till exempel $4x$ eller $-2y$.;;;mate1,funktioner
