@@ -706,7 +706,10 @@ function makeSystem(level) {
         "unique",
         "unique",
         "unique",
+        "unique",
+        "unique",
         "none",
+		"none",
         "many"
     ]);
 
