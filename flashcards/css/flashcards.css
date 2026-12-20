@@ -1,49 +1,5 @@
-.mainLayout {
-    display: flex;
-    gap: 20px;
-    max-width: 1500px;
-    margin: 20px auto;
-    padding: 0 15px;
-    align-items: flex-start;
-}
-
-.cardSection {
-    flex: 1;
-    min-width: 0;
-}
-
-.card {
-    max-width: 900px;
-    min-height: 180px;
-    margin: 0 auto;
-    padding: 20px;
-    background: var(--surface);
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-}
-
-#subjectContainer {
-    width: 320px;
-    flex-shrink: 0;
-    padding: 15px;
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-}
-
-@media (max-width: 900px) {
-    .mainLayout {
-        flex-direction: column;
-    }
-
-    #subjectContainer {
-        width: 100%;
-    }
-}
-
 /* =========================
-   FLASHCARDS – LAYOUTFIX
+   HUVUDLAYOUT
    ========================= */
 
 .mainLayout {
@@ -57,6 +13,10 @@
     margin: 20px auto;
     padding: 0 20px;
 }
+
+/* =========================
+   FLASHCARD
+   ========================= */
 
 .cardSection {
     flex: 1;
@@ -84,6 +44,37 @@
     text-align: center;
 }
 
+#questionText,
+#answerText {
+    font-size: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   BILDER
+   ========================= */
+
+#questionImage,
+#answerImage {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    width: auto;
+    height: auto;
+    margin: 0 auto 15px;
+}
+
+#questionImage.hidden,
+#answerImage.hidden {
+    display: none;
+}
+
+/* =========================
+   ÄMNESLISTA
+   ========================= */
+
 #subjectContainer {
     width: 300px;
     flex: 0 0 300px;
@@ -96,6 +87,9 @@
     border-radius: 10px;
     box-shadow: var(--shadow);
     text-align: left;
+
+    max-height: 75vh;
+    overflow-y: auto;
 }
 
 #subjectContainer h3 {
@@ -114,7 +108,12 @@
     align-items: center;
     gap: 8px;
     padding: 5px;
+    border-radius: 6px;
     cursor: pointer;
+}
+
+#subjectCheckboxes label:hover {
+    background: rgba(42, 157, 143, 0.12);
 }
 
 #subjectCheckboxes input[type="checkbox"] {
@@ -123,14 +122,23 @@
     flex-shrink: 0;
 }
 
+/* =========================
+   KNAPPAR
+   ========================= */
+
 .buttonBar {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
+
     margin: 15px auto 20px;
 }
+
+/* =========================
+   STATISTIK OCH PROGRESS
+   ========================= */
 
 .stats,
 #progressText {
@@ -138,31 +146,12 @@
     margin: 10px auto;
 }
 
-#questionText,
-#answerText {
-    font-size: 1.5rem;
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-#questionImage,
-#answerImage {
-    display: block;
-    max-width: 100%;
-    max-height: 320px;
-    width: auto;
-    height: auto;
-    margin: 0 auto 15px;
-}
-
-#questionImage.hidden,
-#answerImage.hidden {
-    display: none;
-}
-
-/* Mobilanpassning */
+/* =========================
+   MOBIL OCH SURFPLATTA
+   ========================= */
 
 @media (max-width: 900px) {
+
     .mainLayout {
         flex-direction: column;
         align-items: stretch;
@@ -174,15 +163,7 @@
         flex: none;
     }
 
-    .cardSection {
-        order: 1;
-    }
-
     #subjectContainer {
-        order: 2;
-    }
-
-    .card {
-        min-height: 180px;
+        max-height: none;
     }
 }

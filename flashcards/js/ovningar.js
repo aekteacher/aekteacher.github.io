@@ -216,35 +216,59 @@ function makePower(level) {
     // av samma grundtal.
     if (level === 5) {
 
-        const base = pick([2, 3, 5]);
-        const p = R(2, 4);
-        const q = R(2, 4);
+		// Välj en gemensam grundbas.
+		const base = pick([2, 3, 5]);
 
-        const x = R(-6, 6);
-        const b = R(-6, 6);
+		// Skapa tre olika baser som potenser
+		// av samma grundbas.
+		const powers = [1, 2, 3];
 
-        // Välj a så att a + p*b = q*x.
-        const a = q * x - p * b;
+		// Blanda ordningen med Fisher-Yates.
+		for (let i = powers.length - 1; i > 0; i--) {
+			const j = R(0, i);
 
-        const base2 = base ** p;
-        const base3 = base ** q;
+			[powers[i], powers[j]] =
+				[powers[j], powers[i]];
+		}
 
-        return {
-            name: "Potenslagar – olika baser",
+		const [p1, p2, p3] = powers;
 
-            q:
-                `${base}^{${a}}\\cdot` +
-                `${base2}^{${b}}=` +
-                `${base3}^{x}`,
+		const base1 = base ** p1;
+		const base2 = base ** p2;
+		const base3 = base ** p3;
 
-            answer: `x=${x}`,
+		// Välj exponenter och beräkna x.
+		// p1*a + p2*b = p3*x
+		const x = R(-6, 6);
+		const b = R(-6, 6);
 
-            explain:
-                `Skriv alla baser som potenser av ${base}. ` +
-                `Då blir exponentekvationen ` +
-                `${a}+${p}\\cdot(${b})=${q}x.`
-        };
-    }
+		// Välj a så att lösningen blir ett heltal.
+		const numerator = p3 * x - p2 * b;
+
+		// Om a inte blir heltal, generera igen.
+		if (numerator % p1 !== 0) {
+			return makePower(level);
+		}
+
+		const a = numerator / p1;
+
+		return {
+			name: "Potenslagar – olika baser",
+
+			q:
+				`${base1}^{${a}}\\cdot` +
+				`${base2}^{${b}}=` +
+				`${base3}^{x}`,
+
+			answer: `x=${x}`,
+
+			explain:
+				`Skriv om alla baser som potenser ` +
+				`av ${base}. Då får vi ` +
+				`${p1}\\cdot(${a})+` +
+				`${p2}\\cdot(${b})=${p3}x.`
+		};
+	}
 
     // Nivå 1, 2 och 4.
     const rational = level === 2 || level === 4;
