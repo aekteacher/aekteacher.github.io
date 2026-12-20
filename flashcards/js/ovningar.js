@@ -74,14 +74,189 @@ function polynomial(a, b, c) {
     return (result || "0") + "=0";
 }
 
-function makePower(level){
-	const base=R(2,8), forward=Math.random()<.5;
-	if(forward){const a=R(0,level===1?5:8),b=R(0,level===1?5:8),op=pick(['mul','div','power']);
-	if(op==='mul')return {name:'Potenslagar',q:`${base}^{${a}}\\cdot ${base}^{${b}}=\\ ?`,answer:`${base}^{${a+b}}`,explain:`Exponenterna adderas: ${a}+${b}=${a+b}.`};
-	if(op==='div')return {name:'Potenslagar',q:`\\frac{${base}^{${a}}}{${base}^{${b}}}=\\ ?`,answer:`${base}^{${a-b}}`,explain:`Exponenterna subtraheras: ${a}-${b}=${a-b}.`};
-	return {name:'Potenslagar',q:`(${base}^{${a}})^{${b}}=\\ ?`,answer:`${base}^{${a*b}}`,explain:'Multiplicera exponenterna.'};	}
-	const a=R(0,5),b=R(0,5),m=R(level===1?0:-5,6),target=a*m+b;
-	return {name:'Potenslagar – bestäm exponenten',q:`(${base}^{${a}})^m\\cdot ${base}^{${b}}=${base}^{${target}}`,answer:`m=${a===0?'\\text{se förklaring}':fmt(rat(m))}`,explain:a===0?`Eftersom första faktorn är 1 är varje m en lösning om ${b}=${target}.`:`${a}m+${b}=${target}, alltså m=${m}.`};
+
+function makePower(level) {
+
+    // Formatera en exponent som heltal eller bråk.
+    function exponent(n, d = 1) {
+        const r = rat(n, d);
+
+        return r.d === 1
+            ? String(r.n)
+            : `\\frac{${r.n}}{${r.d}}`;
+    }
+
+    // Skapa slumpmässiga exponenter.
+    function randomExponent(rational = false) {
+        const n = R(-8, 8);
+        const d = rational ? R(1, 9) : 1;
+
+        return rat(n, d);
+    }
+
+    // Beräkna summan av två rationella exponenter.
+    function addExp(a, b) {
+        return rat(
+            a.n * b.d + b.n * a.d,
+            a.d * b.d
+        );
+    }
+
+    // Beräkna differensen.
+    function subExp(a, b) {
+        return rat(
+            a.n * b.d - b.n * a.d,
+            a.d * b.d
+        );
+    }
+
+    // Beräkna produkten.
+    function mulExp(a, b) {
+        return rat(a.n * b.n, a.d * b.d);
+    }
+
+    // Formatera exponent i LaTeX.
+    function exp(r) {
+        return exponent(r.n, r.d);
+    }
+
+    // Nivå 3: två obekanta exponenter.
+    if (level === 3) {
+
+        const a = R(1, 5);
+        const b = R(1, 5);
+
+        // 6^a * 3^x = 2^y
+        // Ger x = -a och y = a.
+        const x = -a;
+        const y = a;
+
+        return {
+            name: "Potenslagar – två obekanta",
+
+            q: `6^{${a}}\\cdot3^x=2^y`,
+
+            answer: `x=${x},\\quad y=${y}`,
+
+            explain:
+                `Skriv 6 som 2\\cdot3. ` +
+                `Då får vi 2^${a}\\cdot3^{${a}+x}=2^y. ` +
+                `För heltalsexponenter krävs ` +
+                `x=${x} och y=${y}.`
+        };
+    }
+
+    // Nivå 5: olika baser som är potenser
+    // av samma grundtal.
+    if (level === 5) {
+
+        const base = pick([2, 3, 5]);
+        const p = R(2, 4);
+        const q = R(2, 4);
+
+        const x = R(-6, 6);
+        const b = R(-6, 6);
+
+        // Välj a så att a + p*b = q*x.
+        const a = q * x - p * b;
+
+        const base2 = base ** p;
+        const base3 = base ** q;
+
+        return {
+            name: "Potenslagar – olika baser",
+
+            q:
+                `${base}^{${a}}\\cdot` +
+                `${base2}^{${b}}=` +
+                `${base3}^{x}`,
+
+            answer: `x=${x}`,
+
+            explain:
+                `Skriv alla baser som potenser av ${base}. ` +
+                `Då blir exponentekvationen ` +
+                `${a}+${p}\\cdot(${b})=${q}x.`
+        };
+    }
+
+    // Nivå 1, 2 och 4.
+    const rational = level === 2 || level === 4;
+
+    let baseLatex;
+
+    if (level === 4) {
+        const numerator = R(1, 8);
+        const denominator = R(2, 9);
+        const r = rat(numerator, denominator);
+
+        baseLatex =
+            `\\left(\\frac{${r.n}}{${r.d}}\\right)`;
+    } else {
+        baseLatex = String(R(2, 9));
+    }
+
+    const a = randomExponent(rational);
+    const b = randomExponent(rational);
+
+    const operation = pick([
+        "multiplication",
+        "division",
+        "power"
+    ]);
+
+    let q;
+    let result;
+    let explain;
+
+    if (operation === "multiplication") {
+
+        result = addExp(a, b);
+
+        q =
+            `${baseLatex}^{${exp(a)}}\\cdot` +
+            `${baseLatex}^{${exp(b)}}=` +
+            `${baseLatex}^{x}`;
+
+        explain =
+            "Vid multiplikation med samma bas " +
+            "adderas exponenterna.";
+    }
+
+    else if (operation === "division") {
+
+        result = subExp(a, b);
+
+        q =
+            `\\frac{${baseLatex}^{${exp(a)}}}` +
+            `{${baseLatex}^{${exp(b)}}}=` +
+            `${baseLatex}^{x}`;
+
+        explain =
+            "Vid division med samma bas " +
+            "subtraheras exponenterna.";
+    }
+
+    else {
+
+        result = mulExp(a, b);
+
+        q =
+            `\\left(${baseLatex}^{${exp(a)}}\\right)` +
+            `^{${exp(b)}}=` +
+            `${baseLatex}^{x}`;
+
+        explain =
+            "När en potens upphöjs till en potens " +
+            "multipliceras exponenterna.";
+    }
+
+    return {
+        name: "Potenslagar – nivå " + level,
+        q: q,
+        answer: `x=${exp(result)}`,
+        explain: explain
+    };
 }
 
 function makeQuadratic(level){
