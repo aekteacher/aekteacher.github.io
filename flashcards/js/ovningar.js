@@ -1,71 +1,226 @@
 "use strict";
+
+/* =========================================================
+   1. GRUNDLÄGGANDE HJÄLPFUNKTIONER
+   ========================================================= */
+
+/**
+ * Kortkommando för att hämta ett HTML-element med dess id.
+ *
+ * Exempel:
+ * $("problem") motsvarar document.getElementById("problem").
+ */
 const $ = id => document.getElementById(id);
-const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
-function rat(n,d=1){if(d<0){n=-n;d=-d}if(!d)throw Error('Nollnämnare');const g=gcd(Math.abs(n),d)||1;return {n:n/g,d:d/g}}
-const add=(a,b)=>rat(a.n*b.d+b.n*a.d,a.d*b.d);
-const sub=(a,b)=>rat(a.n*b.d-b.n*a.d,a.d*b.d);
-const mul=(a,b)=>rat(a.n*b.n,a.d*b.d);
-const div=(a,b)=>rat(a.n*b.d,a.d*b.n);
-const neg=a=>rat(-a.n,a.d);
-const eq=(a,b)=>a.n===b.n&&a.d===b.d;
-const z=rat(0);
-const R=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
-const pick=a=>a[R(0,a.length-1)];
 
-function value(level,nonzero=false){let a;
-	do{
-		let d=level<=2?1:level===3?R(1,9):R(1,24);
-		let n=R(level===1?0:-12,12);a=rat(n,d)
-	}while(nonzero&&a.n===0);
-	return a
+/**
+ * Beräknar största gemensamma delaren (SGD)
+ * med Euklides algoritm.
+ *
+ * Används för att förkorta bråk.
+ */
+const gcd = (a, b) =>
+    b ? gcd(b, a % b) : Math.abs(a);
+
+/**
+ * Skapar ett rationellt tal på formen n/d.
+ *
+ * Bråket förkortas automatiskt.
+ * Nämnaren hålls positiv.
+ *
+ * Exempel:
+ * rat(6, 8) ger {n: 3, d: 4}.
+ */
+function rat(n, d = 1) {
+
+    if (d < 0) {
+        n = -n;
+        d = -d;
+    }
+
+    if (!d) {
+        throw Error("Nollnämnare");
+    }
+
+    const g = gcd(Math.abs(n), d) || 1;
+
+    return {
+        n: n / g,
+        d: d / g
+    };
 }
 
-function fmt(a){
-	return a.d===1?String(a.n):`\\frac{${a.n}}{${a.d}}`
+/* Räkneoperationer med rationella tal. */
+
+// Addition av två bråk.
+const add = (a, b) =>
+    rat(a.n * b.d + b.n * a.d, a.d * b.d);
+
+// Subtraktion av två bråk.
+const sub = (a, b) =>
+    rat(a.n * b.d - b.n * a.d, a.d * b.d);
+
+// Multiplikation av två bråk.
+const mul = (a, b) =>
+    rat(a.n * b.n, a.d * b.d);
+
+// Division av två bråk.
+const div = (a, b) =>
+    rat(a.n * b.d, a.d * b.n);
+
+// Byter tecken på ett rationellt tal.
+const neg = a => rat(-a.n, a.d);
+
+// Kontrollerar om två rationella tal är lika.
+const eq = (a, b) =>
+    a.n === b.n && a.d === b.d;
+
+// Ett rationellt nollvärde.
+const z = rat(0);
+
+/**
+ * Slumpar ett heltal mellan lo och hi.
+ * Båda gränserna inkluderas.
+ */
+const R = (lo, hi) =>
+    lo + Math.floor(Math.random() * (hi - lo + 1));
+
+/**
+ * Väljer ett slumpmässigt element ur en array.
+ */
+const pick = a => a[R(0, a.length - 1)];
+
+
+/* =========================================================
+   2. TALGENERERING OCH MATEMATISK FORMATERING
+   ========================================================= */
+
+/**
+ * Skapar ett slumpmässigt rationellt tal.
+ *
+ * Nivå 1: icke-negativa heltal.
+ * Nivå 2: heltal, inklusive negativa.
+ * Nivå 3: rationella tal med nämnare 1–9.
+ * Nivå 4–5: rationella tal med nämnare 1–24.
+ *
+ * nonzero = true betyder att talet inte får vara noll.
+ *
+ * Observera att potenslagarna har en separat
+ * nivåindelning i makePower().
+ */
+function value(level, nonzero = false) {
+
+    let a;
+
+    do {
+
+        let d =
+            level <= 2
+                ? 1
+                : level === 3
+                    ? R(1, 9)
+                    : R(1, 24);
+
+        let n = R(
+            level === 1 ? 0 : -12,
+            12
+        );
+
+        a = rat(n, d);
+
+    } while (nonzero && a.n === 0);
+
+    return a;
 }
 
+/**
+ * Omvandlar ett rationellt tal till LaTeX.
+ *
+ * Heltal skrivs utan bråkstreck.
+ * Övriga tal skrivs med \frac.
+ */
+function fmt(a) {
+
+    return a.d === 1
+        ? String(a.n)
+        : `\\frac{${a.n}}{${a.d}}`;
+}
+
+/**
+ * Formaterar negativa tal med parenteser.
+ *
+ * \left och \right gör att parenteserna
+ * anpassas efter bråkets höjd.
+ */
 function signed(a) {
+
     return a.n < 0
         ? `\\left(${fmt(a)}\\right)`
         : fmt(a);
 }
 
+/**
+ * Skapar ett andragradspolynom på formen
+ *
+ * ax² + bx + c = 0
+ *
+ * Funktionen:
+ * - tar bort termer med koefficienten 0
+ * - hanterar positiva och negativa tecken
+ * - utelämnar koefficienten 1 framför x
+ * - formaterar rationella koefficienter
+ */
 function polynomial(a, b, c) {
 
+    /**
+     * Formaterar en enskild term.
+     *
+     * variable kan vara:
+     * "x^2", "x" eller "".
+     *
+     * first anger om termen är den första
+     * termen i polynomet.
+     */
     function term(coefficient, variable, first = false) {
 
-        // Hoppa över termer med koefficient 0
+        // Nolltermer ska inte visas.
         if (coefficient.n === 0) {
             return "";
         }
 
         const negative = coefficient.n < 0;
 
-        // Använd absolutbeloppet av koefficienten
+        // Använd koefficientens absolutbelopp.
         const absCoefficient = rat(
             Math.abs(coefficient.n),
             coefficient.d
         );
 
-        // Utelämna koefficienten 1 framför x och x²
+        // Skriv x i stället för 1x.
         const number =
-            variable && absCoefficient.n === absCoefficient.d
+            variable &&
+            absCoefficient.n === absCoefficient.d
                 ? ""
                 : fmt(absCoefficient);
 
-        // Anpassa parenteser om koefficienten är ett bråk
+        // Anpassa parenteser kring bråk.
         const formattedNumber =
-            number && absCoefficient.d !== 1 && variable
+            number &&
+            absCoefficient.d !== 1 &&
+            variable
                 ? `\\left(${number}\\right)`
                 : number;
 
+        // Bestäm vilket tecken termen ska ha.
         const sign = negative
             ? "-"
-            : first ? "" : "+";
+            : first
+                ? ""
+                : "+";
 
         return sign + formattedNumber + variable;
     }
 
+    // Bygg polynomet term för term.
     const result =
         term(a, "x^2", true) +
         term(b, "x") +
@@ -75,10 +230,36 @@ function polynomial(a, b, c) {
 }
 
 
+/* =========================================================
+   3. POTENSLAGAR
+   ========================================================= */
+
+/**
+ * Genererar uppgifter inom potenslagar.
+ *
+ * Nivå 1: heltalsexponenter.
+ * Nivå 2: rationella exponenter.
+ * Nivå 3: två obekanta exponenter.
+ * Nivå 4: rationella baser.
+ * Nivå 5: olika baser som kan skrivas
+ *         som potenser av samma grundbas.
+ *
+ * Varje uppgift returneras som ett objekt:
+ *
+ * {
+ *     name: område,
+ *     q: uppgift i LaTeX,
+ *     answer: facit i LaTeX,
+ *     explain: förklaring
+ * }
+ */
 function makePower(level) {
 
-    // Formatera en exponent som heltal eller bråk.
+    /**
+     * Formaterar en exponent som heltal eller bråk.
+     */
     function exponent(n, d = 1) {
+
         const r = rat(n, d);
 
         return r.d === 1
@@ -86,209 +267,262 @@ function makePower(level) {
             : `\\frac{${r.n}}{${r.d}}`;
     }
 
-    // Skapa slumpmässiga exponenter.
+    /**
+     * Slumpar en exponent.
+     *
+     * rational = false: heltal.
+     * rational = true: rationellt tal.
+     */
     function randomExponent(rational = false) {
+
         const n = R(-8, 8);
         const d = rational ? R(1, 9) : 1;
 
         return rat(n, d);
     }
 
-    // Beräkna summan av två rationella exponenter.
+    /**
+     * Addition av två rationella exponenter.
+     */
     function addExp(a, b) {
+
         return rat(
             a.n * b.d + b.n * a.d,
             a.d * b.d
         );
     }
 
-    // Beräkna differensen.
+    /**
+     * Subtraktion av två rationella exponenter.
+     */
     function subExp(a, b) {
+
         return rat(
             a.n * b.d - b.n * a.d,
             a.d * b.d
         );
     }
 
-    // Beräkna produkten.
+    /**
+     * Multiplikation av två rationella exponenter.
+     */
     function mulExp(a, b) {
-        return rat(a.n * b.n, a.d * b.d);
+
+        return rat(
+            a.n * b.n,
+            a.d * b.d
+        );
     }
 
-    // Formatera exponent i LaTeX.
+    /**
+     * Formaterar ett rationellt exponentvärde.
+     */
     function exp(r) {
         return exponent(r.n, r.d);
     }
 
-    // Nivå 3: två obekanta exponenter.
+
+    /* -----------------------------------------------------
+       NIVÅ 3: TVÅ OBEKANTA EXPONENTER
+       ----------------------------------------------------- */
+
     if (level === 3) {
 
-    // Välj två olika primtal.
-    const primes = [2, 3, 5, 7];
+        // Välj två olika primtal.
+        const primes = [2, 3, 5, 7];
 
-    const p = pick(primes);
-    const q = pick(
-        primes.filter(prime => prime !== p)
-    );
+        const p = pick(primes);
 
-    // Sammansatt bas: p^u * q^v
-    const u = R(1, 3);
-    const v = R(1, 3);
+        const q = pick(
+            primes.filter(prime => prime !== p)
+        );
 
-    const combinedBase = (p ** u) * (q ** v);
+        // Bygg en sammansatt bas p^u * q^v.
+        const u = R(1, 3);
+        const v = R(1, 3);
 
-    // Känd exponent
-    const a = R(-4, 5);
+        const combinedBase =
+            (p ** u) * (q ** v);
 
-    // Extra känd exponent på höger sida
-    const extra = R(-3, 3);
+        // Känd exponent för den sammansatta basen.
+        const a = R(-4, 5);
 
-    // Välj en av flera uppgiftstyper.
-    const type = R(1, 4);
+        // Extra känd exponent i vissa uppgiftstyper.
+        const extra = R(-3, 3);
 
-    let question;
-    let x;
-    let y;
+        // Fyra olika strukturer kan slumpas.
+        const type = R(1, 4);
 
-    if (type === 1) {
+        let question;
+        let x;
+        let y;
 
-        // (p^u q^v)^a * q^x = p^y
-        x = -v * a;
-        y = u * a;
+        if (type === 1) {
 
-        question =
-            `${combinedBase}^{${a}}` +
-            `\\cdot${q}^{x}=${p}^{y}`;
+            // (p^u q^v)^a * q^x = p^y
+            // q-exponenterna måste summera till 0.
+            x = -v * a;
+            y = u * a;
 
-    } else if (type === 2) {
+            question =
+                `${combinedBase}^{${a}}` +
+                `\\cdot${q}^{x}=${p}^{y}`;
 
-        // (p^u q^v)^a * p^x = q^y
-        x = -u * a;
-        y = v * a;
+        } else if (type === 2) {
 
-        question =
-            `${combinedBase}^{${a}}` +
-            `\\cdot${p}^{x}=${q}^{y}`;
+            // (p^u q^v)^a * p^x = q^y
+            // p-exponenterna måste summera till 0.
+            x = -u * a;
+            y = v * a;
 
-    } else if (type === 3) {
+            question =
+                `${combinedBase}^{${a}}` +
+                `\\cdot${p}^{x}=${q}^{y}`;
 
-        // (p^u q^v)^a * p^x = q^y * p^extra
-        x = extra - u * a;
-        y = v * a;
+        } else if (type === 3) {
 
-        question =
-            `${combinedBase}^{${a}}` +
-            `\\cdot${p}^{x}=` +
-            `${q}^{y}\\cdot${p}^{${extra}}`;
+            // (p^u q^v)^a * p^x = q^y * p^extra
+            // Jämför exponenterna för p och q.
+            x = extra - u * a;
+            y = v * a;
 
-    } else {
+            question =
+                `${combinedBase}^{${a}}` +
+                `\\cdot${p}^{x}=` +
+                `${q}^{y}\\cdot${p}^{${extra}}`;
 
-        // (p^u q^v)^a * q^x = p^y * q^extra
-        x = extra - v * a;
-        y = u * a;
+        } else {
 
-        question =
-            `${combinedBase}^{${a}}` +
-            `\\cdot${q}^{x}=` +
-            `${p}^{y}\\cdot${q}^{${extra}}`;
+            // (p^u q^v)^a * q^x = p^y * q^extra
+            // Jämför exponenterna för p och q.
+            x = extra - v * a;
+            y = u * a;
+
+            question =
+                `${combinedBase}^{${a}}` +
+                `\\cdot${q}^{x}=` +
+                `${p}^{y}\\cdot${q}^{${extra}}`;
+        }
+
+        return {
+            name: "Potenslagar – två obekanta",
+
+            q: question,
+
+            answer:
+                `\\begin{cases}` +
+                `x=${x}\\\\` +
+                `y=${y}` +
+                `\\end{cases}`,
+
+            explain:
+                `Primtalsfaktorisera ${combinedBase} ` +
+                `som ${p}^{${u}}\\cdot${q}^{${v}}. ` +
+                `Jämför sedan exponenterna för ` +
+                `${p} och ${q} var för sig.`
+        };
     }
 
-    return {
-        name: "Potenslagar – två obekanta",
 
-        q: question,
+    /* -----------------------------------------------------
+       NIVÅ 5: OLIKA BASER
+       ----------------------------------------------------- */
 
-        answer:
-            `\\begin{cases}` +
-            `x=${x}\\\\` +
-            `y=${y}` +
-            `\\end{cases}`,
-
-        explain:
-            `Primtalsfaktorisera ${combinedBase} ` +
-            `som ${p}^{${u}}\\cdot${q}^{${v}}. ` +
-            `Jämför sedan exponenterna för ` +
-            `${p} och ${q} var för sig.`
-    };
-}
-
-    // Nivå 5: olika baser som är potenser
-    // av samma grundtal.
     if (level === 5) {
 
-		// Välj en gemensam grundbas.
-		const base = pick([2, 3, 5]);
+        // Välj ett primtal som gemensam grundbas.
+        const base = pick([2, 3, 5]);
 
-		// Skapa tre olika baser som potenser
-		// av samma grundbas.
-		const powers = [1, 2, 3];
+        // De tre baserna blir base^1, base^2 och base^3.
+        // Ordningen ska slumpas.
+        const powers = [1, 2, 3];
 
-		// Blanda ordningen med Fisher-Yates.
-		for (let i = powers.length - 1; i > 0; i--) {
-			const j = R(0, i);
+        // Fisher-Yates-blandning.
+        for (let i = powers.length - 1; i > 0; i--) {
 
-			[powers[i], powers[j]] =
-				[powers[j], powers[i]];
-		}
+            const j = R(0, i);
 
-		const [p1, p2, p3] = powers;
+            [powers[i], powers[j]] =
+                [powers[j], powers[i]];
+        }
 
-		const base1 = base ** p1;
-		const base2 = base ** p2;
-		const base3 = base ** p3;
+        const [p1, p2, p3] = powers;
 
-		// Välj exponenter och beräkna x.
-		// p1*a + p2*b = p3*x
-		const x = R(-6, 6);
-		const b = R(-6, 6);
+        const base1 = base ** p1;
+        const base2 = base ** p2;
+        const base3 = base ** p3;
 
-		// Välj a så att lösningen blir ett heltal.
-		const numerator = p3 * x - p2 * b;
+        // Välj först ett önskat heltalssvar x.
+        const x = R(-6, 6);
 
-		// Om a inte blir heltal, generera igen.
-		if (numerator % p1 !== 0) {
-			return makePower(level);
-		}
+        // Slumpa en av de kända exponenterna.
+        const b = R(-6, 6);
 
-		const a = numerator / p1;
+        // Potensekvationen är:
+        // p1*a + p2*b = p3*x.
+        //
+        // Lös ut a.
+        const numerator =
+            p3 * x - p2 * b;
 
-		return {
-			name: "Potenslagar – olika baser",
+        // Säkerställ att a blir ett heltal.
+        // Annars genereras en ny uppgift.
+        if (numerator % p1 !== 0) {
+            return makePower(level);
+        }
 
-			q:
-				`${base1}^{${a}}\\cdot` +
-				`${base2}^{${b}}=` +
-				`${base3}^{x}`,
+        const a = numerator / p1;
 
-			answer: `x=${x}`,
+        return {
+            name: "Potenslagar – olika baser",
 
-			explain:
-				`Skriv om alla baser som potenser ` +
-				`av ${base}. Då får vi ` +
-				`${p1}\\cdot(${a})+` +
-				`${p2}\\cdot(${b})=${p3}x.`
-		};
-	}
+            q:
+                `${base1}^{${a}}\\cdot` +
+                `${base2}^{${b}}=` +
+                `${base3}^{x}`,
 
-    // Nivå 1, 2 och 4.
-    const rational = level === 2 || level === 4;
+            answer: `x=${x}`,
+
+            explain:
+                `Skriv om alla baser som potenser ` +
+                `av ${base}. Då får vi ` +
+                `${p1}\\cdot(${a})+` +
+                `${p2}\\cdot(${b})=${p3}x.`
+        };
+    }
+
+
+    /* -----------------------------------------------------
+       NIVÅ 1, 2 OCH 4
+       ----------------------------------------------------- */
+
+    // Nivå 2 och 4 använder rationella exponenter.
+    const rational =
+        level === 2 || level === 4;
 
     let baseLatex;
 
     if (level === 4) {
+
+        // Skapa en rationell bas.
         const numerator = R(1, 8);
         const denominator = R(2, 9);
+
         const r = rat(numerator, denominator);
 
         baseLatex =
             `\\left(\\frac{${r.n}}{${r.d}}\\right)`;
+
     } else {
+
+        // Nivå 1 och 2 använder heltalsbaser.
         baseLatex = String(R(2, 9));
     }
 
     const a = randomExponent(rational);
     const b = randomExponent(rational);
 
+    // Slumpa vilken potenslag som ska tränas.
     const operation = pick([
         "multiplication",
         "division",
@@ -301,6 +535,7 @@ function makePower(level) {
 
     if (operation === "multiplication") {
 
+        // a^m * a^n = a^(m+n)
         result = addExp(a, b);
 
         q =
@@ -311,10 +546,10 @@ function makePower(level) {
         explain =
             "Vid multiplikation med samma bas " +
             "adderas exponenterna.";
-    }
 
-    else if (operation === "division") {
+    } else if (operation === "division") {
 
+        // a^m / a^n = a^(m-n)
         result = subExp(a, b);
 
         q =
@@ -325,10 +560,10 @@ function makePower(level) {
         explain =
             "Vid division med samma bas " +
             "subtraheras exponenterna.";
-    }
 
-    else {
+    } else {
 
+        // (a^m)^n = a^(m*n)
         result = mulExp(a, b);
 
         q =
@@ -349,86 +584,385 @@ function makePower(level) {
     };
 }
 
-function makeQuadratic(level){
-	// Konstruera från önskade rötter för att styra svarets taltyp.
-	const kind = pick([
-		'two',
-		'two',
-		'two',
-		'two',
-		'double',
-		'double',
-		'none'
-	]);
-	let a=value(level,true),b,c,answer,explain;
-	if(kind==='none'){
-		b=value(level);
-		const t=value(level,true);
-		c=add(div(mul(b,b),mul(rat(4),a)),mul(a,mul(t,t)));
-		answer='\\text{Inga reella lösningar.}';explain='Diskriminanten är negativ.';
-	}else{
-		const r=value(level),s=kind==='double'?r:value(level);
-		b=neg(mul(a,add(r,s)));c=mul(a,mul(r,s));
-		answer=eq(r,s)?`x=${fmt(r)}`:`x=${fmt(r)}\\quad\\text{eller}\\quad x=${fmt(s)}`;
-		explain = `Faktorisera: \\(a(x-r)(x-s)=0\\), med \\(r=${fmt(r)}\\) och \\(s=${fmt(s)}\\).`;
-	}
-return {name:'Andragradsekvationer',q:polynomial(a,b,c),answer,explain};
+
+/* =========================================================
+   4. ANDRAGRADSEKVATIONER
+   ========================================================= */
+
+/**
+ * Genererar andragradsekvationer.
+ *
+ * Ekvationen konstrueras från önskade rötter
+ * så att svarets taltyp kan styras av nivån.
+ *
+ * Möjliga fall:
+ * - två reella rötter
+ * - dubbelrot
+ * - inga reella rötter
+ */
+function makeQuadratic(level) {
+
+    /**
+     * Viktad slumpning:
+     *
+     * two: 4 av 7
+     * double: 2 av 7
+     * none: 1 av 7
+     *
+     * Observera att två slumpade rötter
+     * ibland kan bli lika även i "two"-fallet.
+     */
+    const kind = pick([
+        "two",
+        "two",
+        "two",
+        "two",
+        "double",
+        "double",
+        "none"
+    ]);
+
+    let a = value(level, true);
+    let b;
+    let c;
+    let answer;
+    let explain;
+
+    if (kind === "none") {
+
+        // Konstruera en ekvation utan reella rötter.
+        // Diskriminanten blir negativ.
+        b = value(level);
+
+        const t = value(level, true);
+
+        c = add(
+            div(
+                mul(b, b),
+                mul(rat(4), a)
+            ),
+            mul(a, mul(t, t))
+        );
+
+        answer = "\\text{Inga reella lösningar.}";
+
+        explain = "Diskriminanten är negativ.";
+
+    } else {
+
+        // Välj två rötter.
+        // Vid dubbelrot används samma värde två gånger.
+        const r = value(level);
+
+        const s =
+            kind === "double"
+                ? r
+                : value(level);
+
+        // Utveckla a(x-r)(x-s).
+        b = neg(mul(a, add(r, s)));
+        c = mul(a, mul(r, s));
+
+        // Visa en eller två rötter.
+        answer = eq(r, s)
+            ? `x=${fmt(r)}`
+            : `x=${fmt(r)}\\quad\\text{eller}\\quad x=${fmt(s)}`;
+
+        // Förklaring med matematik i löpande text.
+        explain =
+            `Faktorisera: \\(a(x-r)(x-s)=0\\), ` +
+            `med \\(r=${fmt(r)}\\) och \\(s=${fmt(s)}\\).`;
+    }
+
+    return {
+        name: "Andragradsekvationer",
+        q: polynomial(a, b, c),
+        answer,
+        explain
+    };
 }
 
-function makeSystem(level){
-	const kind=pick(['unique','unique','unique','unique','none','many']);
-	let a,b,d,e,c,f,answer,explain;
-	if(kind==='unique'){
-		let det;do{a=value(level);b=value(level);
-		d=value(level);e=value(level);
-		det=sub(mul(a,e),mul(b,d))}while(det.n===0);
-		const x=value(level),y=value(level);
-		c=add(mul(a,y),mul(b,x));
-		f=add(mul(d,y),mul(e,x));
-		answer = `\\begin{cases}
-		x=${fmt(x)} \\\\
-		y=${fmt(y)}
-		\\end{cases}`;
-		explain='Eliminera en variabel eller använd substitution.';
-	}else{
-		do{
-			a=value(level);
-			b=value(level)}
-		while(a.n===0&&b.n===0);
-		const k=value(level,true);
-		d=mul(k,a);
-		e=mul(k,b);
-		c=value(level);
-		f=kind==='many'?mul(k,c):add(mul(k,c),rat(1));
-		answer=kind==='many'?'\\text{Oändligt många lösningar}':'\\text{Ingen lösning}';
-		explain=kind==='many'?'Ekvationerna beskriver samma linje.':'Vänsterleden är proportionella men högerleden är det inte.';
-	}
-	return {name:'Linjära ekvationssystem',q:`\\begin{cases}${fmt(a)}y+${fmt(b)}x=${fmt(c)}\\\\${fmt(d)}y+${fmt(e)}x=${fmt(f)}\\end{cases}`,answer,explain};
+
+/* =========================================================
+   5. LINJÄRA EKVATIONSSYSTEM
+   ========================================================= */
+
+/**
+ * Genererar två linjära ekvationer:
+ *
+ * a*y + b*x = c
+ * d*y + e*x = f
+ *
+ * Möjliga lösningstyper:
+ * - exakt en lösning
+ * - ingen lösning
+ * - oändligt många lösningar
+ */
+function makeSystem(level) {
+
+    // Viktad slumpning av lösningstyp.
+    const kind = pick([
+        "unique",
+        "unique",
+        "unique",
+        "unique",
+        "none",
+        "many"
+    ]);
+
+    let a, b, d, e, c, f;
+    let answer, explain;
+
+    if (kind === "unique") {
+
+        // Skapa ett system vars determinant inte är 0.
+        // Då finns exakt en lösning.
+        let det;
+
+        do {
+
+            a = value(level);
+            b = value(level);
+            d = value(level);
+            e = value(level);
+
+            det = sub(
+                mul(a, e),
+                mul(b, d)
+            );
+
+        } while (det.n === 0);
+
+        // Välj önskad lösning först.
+        const x = value(level);
+        const y = value(level);
+
+        // Beräkna högerleden utifrån x och y.
+        c = add(
+            mul(a, y),
+            mul(b, x)
+        );
+
+        f = add(
+            mul(d, y),
+            mul(e, x)
+        );
+
+        // Visa lösningen med en gemensam måsvinge.
+        answer =
+            `\\begin{cases}` +
+            `x=${fmt(x)}\\\\` +
+            `y=${fmt(y)}` +
+            `\\end{cases}`;
+
+        explain =
+            "Eliminera en variabel eller använd substitution.";
+
+    } else {
+
+        // Skapa proportionella vänsterled.
+        // Det ger antingen parallella linjer
+        // eller två ekvationer för samma linje.
+        do {
+
+            a = value(level);
+            b = value(level);
+
+        } while (a.n === 0 && b.n === 0);
+
+        const k = value(level, true);
+
+        d = mul(k, a);
+        e = mul(k, b);
+
+        c = value(level);
+
+        if (kind === "many") {
+
+            // Även högerledet är proportionellt.
+            // Ekvationerna beskriver samma linje.
+            f = mul(k, c);
+
+            answer =
+                "\\text{Oändligt många lösningar}";
+
+            explain =
+                "Ekvationerna beskriver samma linje.";
+
+        } else {
+
+            // Högerledet bryter proportionaliteten.
+            // Linjerna är parallella men olika.
+            f = add(mul(k, c), rat(1));
+
+            answer =
+                "\\text{Ingen lösning}";
+
+            explain =
+                "Vänsterleden är proportionella " +
+                "men högerleden är det inte.";
+        }
+    }
+
+    return {
+        name: "Linjära ekvationssystem",
+
+        q:
+            `\\begin{cases}` +
+            `${fmt(a)}y+${fmt(b)}x=${fmt(c)}\\\\` +
+            `${fmt(d)}y+${fmt(e)}x=${fmt(f)}` +
+            `\\end{cases}`,
+
+        answer,
+        explain
+    };
 }
 
-let count=0,problem=null;
 
-function typeset(){
-	if(window.MathJax?.typesetPromise){
-		MathJax.typesetClear?.([$('problem'),$('solution')]);
-		MathJax.typesetPromise([$('problem'),$('solution')]).catch(console.error)
-	}
+/* =========================================================
+   6. PROGRAMMETS TILLSTÅND
+   ========================================================= */
+
+// Räknar hur många uppgifter som genererats.
+let count = 0;
+
+// Lagrar den uppgift som visas just nu.
+let problem = null;
+
+
+/* =========================================================
+   7. MATHJAX-RENDERING
+   ========================================================= */
+
+/**
+ * Uppdaterar matematiska uttryck med MathJax.
+ *
+ * Anropas när en ny uppgift genereras
+ * och när facit visas.
+ */
+function typeset() {
+
+    if (window.MathJax?.typesetPromise) {
+
+        // Rensa tidigare MathJax-rendering.
+        MathJax.typesetClear?.([
+            $("problem"),
+            $("solution")
+        ]);
+
+        // Rendera uppgift och facit.
+        MathJax.typesetPromise([
+            $("problem"),
+            $("solution")
+        ]).catch(console.error);
+    }
 }
 
-function next(){
-	const topics=[...document.querySelectorAll('input[name="topic"]:checked')].map(x=>x.value);
-	if(!topics.length){
-		$('notice').textContent='Markera minst ett område.';
-		return
-	} 
-	$('notice').textContent='';
-	const level=Number($('level').value);
-	const t=pick(topics);problem=t==='potens'?makePower(level):t==='andragrad'?makeQuadratic(level):makeSystem(level);
-	$('category').textContent=problem.name;
-	$('problem').textContent=`\\[${problem.q}\\]`;
-$('solution').hidden=true;$('solution').textContent='';
-$('hint').textContent='Lös uppgiften på papper innan du kollar på facit.';$('counter').textContent=`Genererade uppgifter: ${++count}`;typeset()}
-$('next').addEventListener('click',next);
-$('reveal').addEventListener('click',()=>{if(!problem)return;$('solution').hidden=false;$('solution').textContent=`Facit: \\[${problem.answer}\\]  ${problem.explain}`;typeset()});
-document.querySelectorAll('input[name="topic"],#level').forEach(x=>x.addEventListener('change',next));
+
+/* =========================================================
+   8. GENERERA OCH VISA NY UPPGIFT
+   ========================================================= */
+
+/**
+ * Läser valda områden och svårighetsgrad.
+ *
+ * Väljer ett slumpmässigt område och genererar
+ * en ny uppgift från rätt generator.
+ */
+function next() {
+
+    const topics = [
+        ...document.querySelectorAll(
+            'input[name="topic"\]:checked'
+        )
+    ].map(x => x.value);
+
+    // Minst ett område måste vara markerat.
+    if (!topics.length) {
+
+        $("notice").textContent =
+            "Markera minst ett område.";
+
+        return;
+    }
+
+    $("notice").textContent = "";
+
+    // Hämta vald svårighetsgrad.
+    const level = Number($("level").value);
+
+    // Slumpa ett av de markerade områdena.
+    const t = pick(topics);
+
+    // Generera uppgiften.
+    problem =
+        t === "potens"
+            ? makePower(level)
+            : t === "andragrad"
+                ? makeQuadratic(level)
+                : makeSystem(level);
+
+    // Visa områdets namn.
+    $("category").textContent = problem.name;
+
+    // Visa uppgiften med MathJax.
+    $("problem").textContent =
+        `\\[${problem.q}\\]`;
+
+    // Dölj föregående facit.
+    $("solution").hidden = true;
+    $("solution").textContent = "";
+
+    // Visa instruktion.
+    $("hint").textContent =
+        "Lös uppgiften på papper innan du kollar på facit.";
+
+    // Uppdatera uppgiftsräknaren.
+    $("counter").textContent =
+        `Genererade uppgifter: ${++count}`;
+
+    typeset();
+}
+
+
+/* =========================================================
+   9. KNAPPAR OCH HÄNDELSER
+   ========================================================= */
+
+// Knappen "Nästa uppgift".
+$("next").addEventListener("click", next);
+
+// Knappen "Visa facit".
+$("reveal").addEventListener("click", () => {
+
+    if (!problem) {
+        return;
+    }
+
+    // Visa facit och förklaringen.
+    $("solution").hidden = false;
+
+    $("solution").textContent =
+        `Facit: \\[${problem.answer}\\] ${problem.explain}`;
+
+    typeset();
+});
+
+// Generera ny uppgift när område eller nivå ändras.
+document.querySelectorAll(
+    'input[name="topic"], #level'
+).forEach(element => {
+
+    element.addEventListener(
+        "change",
+        next
+    );
+});
+
+
+/* =========================================================
+   10. STARTA PROGRAMMET
+   ========================================================= */
+
+// Generera första uppgiften när sidan laddas.
 next();
