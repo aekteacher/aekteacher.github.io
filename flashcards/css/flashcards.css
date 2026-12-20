@@ -41,3 +41,148 @@
         width: 100%;
     }
 }
+
+/* =========================
+   FLASHCARDS – LAYOUTFIX
+   ========================= */
+
+.mainLayout {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.cardSection {
+    flex: 1;
+    min-width: 0;
+    order: 1;
+}
+
+.card {
+    width: 100%;
+    max-width: 900px;
+    min-height: 180px;
+    margin: 0 auto;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+
+    text-align: center;
+}
+
+#subjectContainer {
+    width: 300px;
+    flex: 0 0 300px;
+    order: 2;
+
+    padding: 15px;
+    background: var(--surface);
+    color: var(--text);
+
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: left;
+}
+
+#subjectContainer h3 {
+    margin-top: 0;
+    text-align: center;
+}
+
+#subjectCheckboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#subjectCheckboxes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+#subjectCheckboxes input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.buttonBar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px auto 20px;
+}
+
+.stats,
+#progressText {
+    text-align: center;
+    margin: 10px auto;
+}
+
+#questionText,
+#answerText {
+    font-size: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+#questionImage,
+#answerImage {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    width: auto;
+    height: auto;
+    margin: 0 auto 15px;
+}
+
+#questionImage.hidden,
+#answerImage.hidden {
+    display: none;
+}
+
+/* Mobilanpassning */
+
+@media (max-width: 900px) {
+    .mainLayout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cardSection,
+    #subjectContainer {
+        width: 100%;
+        flex: none;
+    }
+
+    .cardSection {
+        order: 1;
+    }
+
+    #subjectContainer {
+        order: 2;
+    }
+
+    .card {
+        min-height: 180px;
+    }
+}
