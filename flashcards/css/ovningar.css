@@ -1,0 +1,33 @@
+main {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+aside,
+.workspace {
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+aside label {
+    display: block;
+    margin: 12px 0;
+}
+
+.workspace {
+    min-height: 330px;
+}
+
+@media (max-width: 750px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}

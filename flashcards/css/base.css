@@ -1,0 +1,71 @@
+:root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --text: #17252e;
+    --header-bg: #264653;
+    --header-text: #ffffff;
+    --primary: #2a9d8f;
+    --border: #cccccc;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+body.dark {
+    --bg: #111111;
+    --surface: #222222;
+    --text: #ffffff;
+    --border: #555555;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 20px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.94);
+}
+
+input,
+select {
+    font: inherit;
+    accent-color: var(--primary);
+}
+
+.hidden,
+[hidden] {
+    display: none !important;
+}
+
+.library-credit {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.library-credit a {
+    color: inherit;
+}
