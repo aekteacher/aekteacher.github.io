@@ -34,7 +34,7 @@ function makeQuadratic(level){
    const r=value(level),s=kind==='double'?r:value(level);
    b=neg(mul(a,add(r,s)));c=mul(a,mul(r,s));
    answer=eq(r,s)?`x=${fmt(r)}`:`x=${fmt(r)}\\quad\\text{eller}\\quad x=${fmt(s)}`;
-   explain=`Faktorisera: a(x-r)(x-s)=0, med r=${fmt(r)} och s=${fmt(s)}.`;
+   explain=`Faktorisera: $a(x-r)(x-s)=0$, med r=${fmt(r)} och s=${fmt(s)}.`;
  }
  return {name:'Andragradsekvationer',q:polynomial(a,b,c),answer,explain};
 }
