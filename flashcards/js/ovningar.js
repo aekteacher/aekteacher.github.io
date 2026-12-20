@@ -821,6 +821,329 @@ function makeSystem(level) {
     };
 }
 
+/* =========================================================
+   LOGARITMER
+   ========================================================= */
+
+/**
+ * Genererar slumpmässiga logaritmuppgifter.
+ *
+ * Nivå 1: Grundläggande logaritmlagar, bas 10.
+ * Nivå 2: Även potenslagen för logaritmer.
+ * Nivå 3: Rationella tal och förenklade bråk.
+ * Nivå 4: Flerstegsekvationer och potenslagar.
+ * Nivå 5: Andra baser än 10.
+ *
+ * Samtliga logaritmargument är positiva.
+ * Facit genereras exakt utan avrundning.
+ */
+function makeLogarithm(level) {
+
+    // Formatera logaritm med valfri bas.
+    function log(arg, base = 10) {
+        return base === 10
+            ? `\\log\\left(${arg}\\right)`
+            : `\\log_{${base}}\\left(${arg}\\right)`;
+    }
+
+    // Skapa positiva rationella tal.
+    function positiveValue(rational = false) {
+        const n = R(1, 12);
+        const d = rational ? R(1, 9) : 1;
+
+        return rat(n, d);
+    }
+
+    // Förkorta och formatera rationella tal.
+    function show(r) {
+        return fmt(r);
+    }
+
+    // Returnera ett uppgiftsobjekt.
+    function task(question, answer, explanation) {
+        return {
+            name: "Logaritmer – nivå " + level,
+            q: question,
+            answer: answer,
+            explain: explanation
+        };
+    }
+
+    // Nivå 5 använder andra logaritmbaser.
+    const base = level === 5
+        ? pick([2, 3, 4, 5])
+        : 10;
+
+    /* =========================================
+       NIVÅ 1: GRUNDLÄGGANDE LOGARITMER
+       ========================================= */
+
+    if (level === 1) {
+
+        const type = R(1, 4);
+
+        if (type === 1) {
+
+            // log(10^n) = x
+            const n = R(0, 4);
+            const value = 10 ** n;
+
+            return task(
+                `${log(value)}=x`,
+                `x=${n}`,
+                "Logaritmen anger exponenten som basen 10 upphöjs till."
+            );
+        }
+
+        if (type === 2) {
+
+            // n = log(x)
+            const n = R(0, 4);
+
+            return task(
+                `${n}=${log("x")}`,
+                `x=${10 ** n}`,
+                "Skriv om logaritmekvationen till potensform."
+            );
+        }
+
+        if (type === 3) {
+
+            // log(a) + log(b) = log(x)
+            const a = R(1, 12);
+            const b = R(1, 12);
+
+            return task(
+                `${log(a)}+${log(b)}=${log("x")}`,
+                `x=${a * b}`,
+                "Vid addition av logaritmer multipliceras argumenten."
+            );
+        }
+
+        // log(a) - log(x) = log(b)
+        const b = R(1, 9);
+        const x = R(1, 12);
+        const a = b * x;
+
+        return task(
+            `${log(a)}-${log("x")}=${log(b)}`,
+            `x=${x}`,
+            "Vid subtraktion av logaritmer divideras argumenten."
+        );
+    }
+
+    /* =========================================
+       NIVÅ 2: POTENSLAGEN
+       ========================================= */
+
+    if (level === 2) {
+
+        const type = R(1, 3);
+
+        if (type === 1) {
+
+            // log(a^n) = x log(a)
+            const a = R(2, 8);
+            const n = R(2, 4);
+
+            return task(
+                `${log(a ** n)}=x${log(a)}`,
+                `x=${n}`,
+                "Använd potenslagen: log(a^n) = n log(a)."
+            );
+        }
+
+        if (type === 2) {
+
+            // n log(a) + log(b) = log(x)
+            const a = R(2, 6);
+            const b = R(2, 9);
+            const n = R(2, 4);
+
+            return task(
+                `${n}${log(a)}+${log(b)}=${log("x")}`,
+                `x=${(a ** n) * b}`,
+                "Använd först potenslagen och sedan produktlagen."
+            );
+        }
+
+        // n log(a) - log(b) = log(x)
+        const a = R(2, 8);
+        const n = R(2, 4);
+        const b = R(1, 8);
+
+        const result = rat(a ** n, b);
+
+        return task(
+            `${n}${log(a)}-${log(b)}=${log("x")}`,
+            `x=${show(result)}`,
+            "Använd potenslagen och därefter kvotlagen."
+        );
+    }
+
+    /* =========================================
+       NIVÅ 3: RATIONELLA TAL
+       ========================================= */
+
+    if (level === 3) {
+
+        const type = R(1, 3);
+
+        const a = positiveValue(true);
+        const b = positiveValue(true);
+
+        if (type === 1) {
+
+            const result = mul(a, b);
+
+            return task(
+                `${log(show(a))}+${log(show(b))}=${log("x")}`,
+                `x=${show(result)}`,
+                "Multiplicera argumenten och förkorta bråket."
+            );
+        }
+
+        if (type === 2) {
+
+            const result = div(a, b);
+
+            return task(
+                `${log(show(a))}-${log(show(b))}=${log("x")}`,
+                `x=${show(result)}`,
+                "Dividera argumenten och förkorta bråket."
+            );
+        }
+
+        // log(a) = x log(b)
+        // Välj x som ett heltal och bygg a = b^x.
+        const n = R(1, 3);
+
+        const numerator = b.n ** n;
+        const denominator = b.d ** n;
+        const powered = rat(numerator, denominator);
+
+        return task(
+            `${log(show(powered))}=x${log(show(b))}`,
+            `x=${n}`,
+            "Använd potenslagen och jämför koefficienterna."
+        );
+    }
+
+    /* =========================================
+       NIVÅ 4: FLERSTEGSEKVATIONER
+       ========================================= */
+
+    if (level === 4) {
+
+        const type = R(1, 4);
+
+        if (type === 1) {
+
+            // 2log(x) + log(a) = log(a*x²)
+            const x = R(1, 9);
+            const a = R(2, 8);
+            const result = a * x * x;
+
+            return task(
+                `2${log("x")}+${log(a)}=${log(result)}`,
+                `x=${x}`,
+                "Använd potenslagen och produktlagen. Kom ihåg att x > 0."
+            );
+        }
+
+        if (type === 2) {
+
+            // log(a*x) + log(b) = log(a*b*x)
+            const x = R(1, 12);
+            const a = R(2, 6);
+            const b = R(2, 8);
+
+            return task(
+                `${log(`${a}x`)}+${log(b)}=${log(a * b * x)}`,
+                `x=${x}`,
+                "Multiplicera argumenten och lös ekvationen."
+            );
+        }
+
+        if (type === 3) {
+
+            // log(x²) - log(a) = log(x²/a)
+            const x = R(1, 9);
+            const a = R(2, 8);
+            const result = rat(x * x, a);
+
+            return task(
+                `${log("x^2")}-${log(a)}=${log(show(result))}`,
+                `x=\\pm ${x}`,
+                "Använd kvotlagen. Eftersom x² ingår kan både positivt och negativt x vara lösningar."
+            );
+        }
+
+        // log(x) = 2log(a) - log(b)
+        const a = R(2, 9);
+        const b = R(2, 8);
+        const result = rat(a * a, b);
+
+        return task(
+            `${log("x")}=2${log(a)}-${log(b)}`,
+            `x=${show(result)}`,
+            "Använd potenslagen och kvotlagen."
+        );
+    }
+
+    /* =========================================
+       NIVÅ 5: ANDRA BASER
+       ========================================= */
+
+    if (level === 5) {
+
+        const type = R(1, 4);
+
+        if (type === 1) {
+
+            const n = R(1, 5);
+
+            return task(
+                `${log(base ** n, base)}=x`,
+                `x=${n}`,
+                "Logaritmen anger exponenten för den valda basen."
+            );
+        }
+
+        if (type === 2) {
+
+            const n = R(1, 5);
+
+            return task(
+                `${n}=${log("x", base)}`,
+                `x=${base ** n}`,
+                "Skriv om från logaritmform till potensform."
+            );
+        }
+
+        if (type === 3) {
+
+            const a = base ** R(1, 3);
+            const b = base ** R(1, 3);
+
+            return task(
+                `${log(a, base)}+${log(b, base)}=${log("x", base)}`,
+                `x=${a * b}`,
+                "Produktlagen gäller för alla tillåtna logaritmbaser."
+            );
+        }
+
+        const n = R(1, 3);
+        const a = base ** n;
+        const b = base ** R(1, 3);
+
+        return task(
+            `${n}${log(a, base)}-${log(b, base)}=${log("x", base)}`,
+            `x=${show(rat(a ** n, b))}`,
+            "Kombinera potenslagen och kvotlagen."
+        );
+    }
+}
 
 /* =========================================================
    6. PROGRAMMETS TILLSTÅND
@@ -874,6 +1197,7 @@ function typeset() {
  */
 function next() {
 
+    // Hämta alla markerade matematikområden.
     const topics = [
         ...document.querySelectorAll(
             'input[name="topic"\]:checked'
@@ -882,10 +1206,8 @@ function next() {
 
     // Minst ett område måste vara markerat.
     if (!topics.length) {
-
         $("notice").textContent =
             "Markera minst ett område.";
-
         return;
     }
 
@@ -897,13 +1219,30 @@ function next() {
     // Slumpa ett av de markerade områdena.
     const t = pick(topics);
 
-    // Generera uppgiften.
-    problem =
-        t === "potens"
-            ? makePower(level)
-            : t === "andragrad"
-                ? makeQuadratic(level)
-                : makeSystem(level);
+    // Generera uppgift beroende på område.
+    switch (t) {
+
+        case "potens":
+            problem = makePower(level);
+            break;
+
+        case "andragrad":
+            problem = makeQuadratic(level);
+            break;
+
+        case "system":
+            problem = makeSystem(level);
+            break;
+
+        case "logaritmer":
+            problem = makeLogarithm(level);
+            break;
+
+        default:
+            $("notice").textContent =
+                "Okänt matematikområde: " + t;
+            return;
+    }
 
     // Visa områdets namn.
     $("category").textContent = problem.name;
@@ -924,6 +1263,7 @@ function next() {
     $("counter").textContent =
         `Genererade uppgifter: ${++count}`;
 
+    // Rendera matematiska uttryck.
     typeset();
 }
 
