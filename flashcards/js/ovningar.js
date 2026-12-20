@@ -13,8 +13,12 @@ const R=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
 const pick=a=>a[R(0,a.length-1)];
 function value(level,nonzero=false){let a;do{let d=level<=2?1:level===3?R(1,9):R(1,24);let n=R(level===1?0:-12,12);a=rat(n,d)}while(nonzero&&a.n===0);return a}
 function fmt(a){return a.d===1?String(a.n):`\\frac{${a.n}}{${a.d}}`}
-function signed(a){return a.n<0?`(${fmt(a)})`:fmt(a)}
-function polynomial(a,b,c){return `(${fmt(a)})x^2+(${fmt(b)})x+(${fmt(c)})=0`}
+function signed(a) {
+    return a.n < 0
+        ? `\\left(${fmt(a)}\\right)`
+        : fmt(a);
+}
+function polynomial(a,b,c){return `\\left(${fmt(a)}\\right)x^2+(${fmt(b)})x+(${fmt(c)})=0`}
 function makePower(level){
  const base=R(2,8), forward=Math.random()<.5;
  if(forward){const a=R(0,level===1?5:8),b=R(0,level===1?5:8),op=pick(['mul','div','power']);
