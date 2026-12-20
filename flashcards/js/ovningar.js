@@ -18,7 +18,9 @@ function signed(a) {
         ? `\\left(${fmt(a)}\\right)`
         : fmt(a);
 }
-function polynomial(a,b,c){return `\\left(${fmt(a)}\\right) x^2+\\left(${fmt(b)}\\right) x+\\left(${fmt(c)}\\right) =0`}
+function polynomial(a, b, c) {
+    return `\\left(${fmt(a)}\\right) x^2+\\left(${fmt(b)}\\right) x+\\left(${fmt(c)}\\right)=0`;
+}
 function makePower(level){
  const base=R(2,8), forward=Math.random()<.5;
  if(forward){const a=R(0,level===1?5:8),b=R(0,level===1?5:8),op=pick(['mul','div','power']);
