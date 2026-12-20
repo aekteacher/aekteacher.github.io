@@ -18,9 +18,51 @@ function signed(a) {
         ? `\\left(${fmt(a)}\\right)`
         : fmt(a);
 }
+
 function polynomial(a, b, c) {
-    return `\\left(${fmt(a)}\\right) x^2+\\left(${fmt(b)}\\right) x+\\left(${fmt(c)}\\right)=0`;
+
+    function term(coefficient, variable, first = false) {
+
+        // Hoppa över termer med koefficient 0
+        if (coefficient.n === 0) {
+            return "";
+        }
+
+        const negative = coefficient.n < 0;
+
+        // Använd absolutbeloppet av koefficienten
+        const absCoefficient = rat(
+            Math.abs(coefficient.n),
+            coefficient.d
+        );
+
+        // Utelämna koefficienten 1 framför x och x²
+        const number =
+            variable && absCoefficient.n === absCoefficient.d
+                ? ""
+                : fmt(absCoefficient);
+
+        // Anpassa parenteser om koefficienten är ett bråk
+        const formattedNumber =
+            number && absCoefficient.d !== 1 && variable
+                ? `\\left(${number}\\right)`
+                : number;
+
+        const sign = negative
+            ? "-"
+            : first ? "" : "+";
+
+        return sign + formattedNumber + variable;
+    }
+
+    const result =
+        term(a, "x^2", true) +
+        term(b, "x") +
+        term(c, "");
+
+    return (result || "0") + "=0";
 }
+
 function makePower(level){
  const base=R(2,8), forward=Math.random()<.5;
  if(forward){const a=R(0,level===1?5:8),b=R(0,level===1?5:8),op=pick(['mul','div','power']);
@@ -30,6 +72,7 @@ function makePower(level){
  const a=R(0,5),b=R(0,5),m=R(level===1?0:-5,6),target=a*m+b;
  return {name:'Potenslagar – bestäm exponenten',q:`(${base}^{${a}})^m\\cdot ${base}^{${b}}=${base}^{${target}}`,answer:`m=${a===0?'\\text{se förklaring}':fmt(rat(m))}`,explain:a===0?`Eftersom första faktorn är 1 är varje m en lösning om ${b}=${target}.`:`${a}m+${b}=${target}, alltså m=${m}.`};
 }
+
 function makeQuadratic(level){
  // Konstruera från önskade rötter för att styra svarets taltyp.
 	const kind = pick([
@@ -53,6 +96,7 @@ let a=value(level,true),b,c,answer,explain;
  }
  return {name:'Andragradsekvationer',q:polynomial(a,b,c),answer,explain};
 }
+
 function makeSystem(level){
  const kind=pick(['unique','unique','unique','unique','none','many']);
  let a,b,d,e,c,f,answer,explain;
