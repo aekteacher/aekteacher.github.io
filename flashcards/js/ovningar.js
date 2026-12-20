@@ -1258,6 +1258,20 @@ if (level === 5) {
 			"Använd kvotlagen och lös andragradsekvationen."
 		);
 	}
+	    // Typ 5: Kombinera potenslagen och kvotlagen
+    // med andra logaritmbaser.
+
+    const n = R(1, 3);
+    const a = base ** R(1, 3);
+    const b = base ** R(1, 3);
+
+    const result = rat(a ** n, b);
+
+    return task(
+        `${n}${log(a, base)}-${log(b, base)}=${log("x", base)}`,
+        `x=${fmt(result)}`,
+        "Använd potenslagen och kvotlagen för att bestämma x."
+    );
 }
 
 /* =========================================================
