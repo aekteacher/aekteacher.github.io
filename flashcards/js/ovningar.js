@@ -1059,116 +1059,205 @@ function makeLogarithm(level) {
        NIVÅ 4: FLERSTEGSEKVATIONER
        ========================================= */
 
-    if (level === 4) {
+	if (level === 4) {
 
-        const type = R(1, 4);
+		// Slumpa en av fem uppgiftstyper.
+		const type = R(1, 4);
 
-        if (type === 1) {
+		// Välj ett linjärt uttryck u = ax + b.
+		// a får inte vara 0.
+		const a = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]);
+		const b = R(-9, 9);
 
-            // 2log(x) + log(a) = log(a*x²)
-            const x = R(1, 9);
-            const a = R(2, 8);
-            const result = a * x * x;
+		// Bygg en snygg LaTeX-sträng för ax+b.
+		function linear(a, b) {
 
-            return task(
-                `2${log("x")}+${log(a)}=${log(result)}`,
-                `x=${x}`,
-                "Använd potenslagen och produktlagen. Kom ihåg att x > 0."
-            );
-        }
+			const coefficient =
+				a === 1 ? "" :
+				a === -1 ? "-" :
+				String(a);
 
-        if (type === 2) {
+			const constant =
+				b === 0 ? "" :
+				b > 0 ? `+${b}` :
+				String(b);
 
-            // log(a*x) + log(b) = log(a*b*x)
-            const x = R(1, 12);
-            const a = R(2, 6);
-            const b = R(2, 8);
+			return `${coefficient}x${constant}`;
+		}
 
-            return task(
-                `${log(`${a}x`)}+${log(b)}=${log(a * b * x)}`,
-                `x=${x}`,
-                "Multiplicera argumenten och lös ekvationen."
-            );
-        }
+		const u = linear(a, b);
 
-        if (type === 3) {
+		// Lös ax+b = value.
+		function solveLinear(value) {
+			return rat(value - b, a);
+		}
 
-            // log(x²) - log(a) = log(x²/a)
-            const x = R(1, 9);
-            const a = R(2, 8);
-            const result = rat(x * x, a);
+		// Formatera en lösning.
+		function solution(value) {
+			return `x=${fmt(value)}`;
+		}
 
-            return task(
-                `${log("x^2")}-${log(a)}=${log(show(result))}`,
-                `x=\\pm ${x}`,
-                "Använd kvotlagen. Eftersom x² ingår kan både positivt och negativt x vara lösningar."
-            );
-        }
+		// Hjälpfunktion för att skapa en uppgift.
+		function create(question, answer, explanation) {
 
-        // log(x) = 2log(a) - log(b)
-        const a = R(2, 9);
-        const b = R(2, 8);
-        const result = rat(a * a, b);
+			return task(
+				question,
+				answer,
+				explanation
+			);
+		}
 
-        return task(
-            `${log("x")}=2${log(a)}-${log(b)}`,
-            `x=${show(result)}`,
-            "Använd potenslagen och kvotlagen."
-        );
-    }
+		// Typ 1: log(ax+b) = log(c)
+		if (type === 1) {
+
+			const c = R(1, 30);
+			const x = solveLinear(c);
+
+			return create(
+				`${log(u)}=${log(c)}`,
+				solution(x),
+				`Sätt argumenten lika: ${u}=${c}.`
+			);
+		}
+
+		// Typ 2: 2log(ax+b)+log(c)=log(d)
+		if (type === 2) {
+
+			const value = R(1, 12);
+			const c = R(2, 8);
+
+			const d = value * value * c;
+			const x = solveLinear(value);
+
+			return create(
+				`2${log(u)}+${log(c)}=${log(d)}`,
+				solution(x),
+				`Använd potenslagen och produktlagen. ` +
+				`Då gäller (${u})^2=${value * value}. ` +
+				`Kom ihåg att ${u}>0.`
+			);
+		}
+
+		// Typ 3: log(ax+b)+log(c)=log(d)
+		if (type === 3) {
+
+			const value = R(1, 15);
+			const c = R(2, 9);
+
+			const d = value * c;
+			const x = solveLinear(value);
+
+			return create(
+				`${log(u)}+${log(c)}=${log(d)}`,
+				solution(x),
+				`Använd produktlagen och lös ${u}=${value}.`
+			);
+		}
+
+		// Typ 4: log(ax+b)=2log(c)-log(d)
+		const c = R(2, 9);
+		const d = R(2, 8);
+
+		const value = rat(c * c, d);
+
+		// Lös ax+b = c²/d med rationella tal.
+		const x = rat(
+			value.n - b * value.d,
+			a * value.d
+		);
+
+		return create(
+			`${log(u)}=2${log(c)}-${log(d)}`,
+			solution(x),
+			`Använd potenslagen och kvotlagen. ` +
+			`Då får vi ${u}=${fmt(value)}.`
+		);
+	}
 
     /* =========================================
        NIVÅ 5: ANDRA BASER
        ========================================= */
 
-    if (level === 5) {
+if (level === 5) {
 
-        const type = R(1, 4);
+	const type = R(1, 5);
 
-        if (type === 1) {
+	if (type === 1) {
 
-            const n = R(1, 5);
+		const n = R(1, 5);
 
-            return task(
-                `${log(base ** n, base)}=x`,
-                `x=${n}`,
-                "Logaritmen anger exponenten för den valda basen."
-            );
-        }
+		return task(
+			`${log(base ** n, base)}=x`,
+			`x=${n}`,
+			"Logaritmen anger exponenten för den valda basen."
+		);
+	}
 
-        if (type === 2) {
+	if (type === 2) {
 
-            const n = R(1, 5);
+		const n = R(1, 5);
 
-            return task(
-                `${n}=${log("x", base)}`,
-                `x=${base ** n}`,
-                "Skriv om från logaritmform till potensform."
-            );
-        }
+		return task(
+			`${n}=${log("x", base)}`,
+			`x=${base ** n}`,
+			"Skriv om från logaritmform till potensform."
+		);
+	}
 
-        if (type === 3) {
+	if (type === 3) {
 
-            const a = base ** R(1, 3);
-            const b = base ** R(1, 3);
+		const a = base ** R(1, 3);
+		const b = base ** R(1, 3);
 
-            return task(
-                `${log(a, base)}+${log(b, base)}=${log("x", base)}`,
-                `x=${a * b}`,
-                "Produktlagen gäller för alla tillåtna logaritmbaser."
-            );
-        }
+		return task(
+			`${log(a, base)}+${log(b, base)}=${log("x", base)}`,
+			`x=${a * b}`,
+			"Produktlagen gäller för alla tillåtna logaritmbaser."
+		);
+	}
+	
+	// Typ 4: log((ax+b)^2)-log(c)=log(d)
+	// Typ 4: log_b((ax+c)^2) - log_b(d) = log_b(e)
+	if (type === 4) {
 
-        const n = R(1, 3);
-        const a = base ** n;
-        const b = base ** R(1, 3);
+		// Välj koefficienter för ett linjärt uttryck.
+		const a = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]);
+		const b = R(-9, 9);
 
-        return task(
-            `${n}${log(a, base)}-${log(b, base)}=${log("x", base)}`,
-            `x=${show(rat(a ** n, b))}`,
-            "Kombinera potenslagen och kvotlagen."
-        );
-    }
+		// Välj en positiv rotstorlek.
+		const root = R(1, 9);
+
+		// Positivt tal som används i kvotlagen.
+		const c = R(1, 9);
+
+		// Välj d så att ekvationen får exakta lösningar.
+		const d = rat(root * root, c);
+
+		const coefficient =
+			a === 1 ? "" :
+			a === -1 ? "-" :
+			String(a);
+
+		const constant =
+			b === 0 ? "" :
+			b > 0 ? `+${b}` :
+			String(b);
+
+		const u = `${coefficient}x${constant}`;
+
+		// Lös ax+b = ±root.
+		const x1 = rat(root - b, a);
+		const x2 = rat(-root - b, a);
+
+		return task(
+			`${log(`\\left(${u}\\right)^2`, base)}` +
+			`-${log(c, base)}=${log(fmt(d), base)}`,
+
+			`x=${fmt(x1)}\\quad\\text{eller}\\quad x=${fmt(x2)}`,
+
+			"Använd kvotlagen och lös andragradsekvationen."
+		);
+	}
 }
 
 /* =========================================================
