@@ -1180,7 +1180,7 @@ function makeLogarithm(level) {
 
 if (level === 5) {
 
-	const type = R(1, 4);
+	const type = R(1, 5);
 
 	if (type === 1) {
 
@@ -1328,7 +1328,7 @@ function next() {
     // Hämta alla markerade matematikområden.
     const topics = [
         ...document.querySelectorAll(
-            'input[name="topic"\]:checked'
+			'input[name="topic"\]:checked'
         )
     ].map(x => x.value);
 
