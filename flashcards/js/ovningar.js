@@ -622,9 +622,9 @@ function makeQuadratic(level) {
         "none"
     ]);
 
-    let a = 
+	let a =
 		level === 1
-			? 1
+			? rat(1)
 			: value(level, true);
     let b;
     let c;
