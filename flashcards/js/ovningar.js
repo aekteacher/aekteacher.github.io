@@ -675,7 +675,7 @@ function makeQuadratic(level) {
         explain =
 			level === 1
 				? `memorisera: \\(a(x-r)(x-s)=0\\), ` +
-				  `med \\(r=${fmt(r)}\\) och \\(s=${fmt(s)}\\).`;
+				  `med \\(r=${fmt(r)}\\) och \\(s=${fmt(s)}\\).`
 				: `Faktorisera: \\(a(x-r)(x-s)=0\\), ` +
 				  `med \\(r=${fmt(r)}\\) och \\(s=${fmt(s)}\\).`;
     }
