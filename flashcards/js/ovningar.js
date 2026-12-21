@@ -891,7 +891,7 @@ function makeLogarithm(level) {
             return task(
                 `${log(value)}=x`,
                 `x=${n}`,
-                "log(a)=b, läses som \"b är vad ska 10 höjas upp till för att det ska bli a?\"."
+                "log(a)=b, läses som \"b är vad ska 10 höjas upp till för att det ska bli a.\"."
             );
         }
 
@@ -915,9 +915,9 @@ function makeLogarithm(level) {
 			
 			if (R(1,2) == 1){
 				return task(
-					`${log(a)}-${log("x")}=${log(b)}`,
+					`${log("x")}=${log(a)}+${log(b)}`,
 					`x=${a * b}`,
-					"Vid addition av logaritmer multipliceras argumenten."
+					"Vid addition av logaritmer multipliceras argumenten, i log(a) så är a arugment."
 				);
 			}
 			
