@@ -728,7 +728,7 @@ function explainQuadratic(a, b, c, roots = null) {
 
         steps.push(
             math(
-                `x=0\\quad\\text{eller}\\quad` +
+                `x=0\\qquad\\text{eller}\\qquad` +
                 `x=${fmt(otherRoot)}`
             )
         );
