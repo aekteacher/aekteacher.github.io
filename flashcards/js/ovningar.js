@@ -889,7 +889,7 @@ function makeLogarithm(level) {
             const value = 10 ** n;
 
             return task(
-                `${lg(value)}=x`,
+                `${log(value)}=x`,
                 `x=${n}`,
                 "Logaritmen anger exponenten som basen 10 upphöjs till."
             );
@@ -901,7 +901,7 @@ function makeLogarithm(level) {
             const n = R(0, 4);
 
             return task(
-                `${n}=${lg("x")}`,
+                `${n}=${log("x")}`,
                 `x=${10 ** n}`,
                 "Skriv om logaritmekvationen till potensform."
             );
@@ -914,7 +914,7 @@ function makeLogarithm(level) {
             const b = R(1, 12);
 
             return task(
-                `${lg(a)}+${lg(b)}=${lg("x")}`,
+                `${log(a)}+${log(b)}=${log("x")}`,
                 `x=${a * b}`,
                 "Vid addition av logaritmer multipliceras argumenten."
             );
@@ -926,7 +926,7 @@ function makeLogarithm(level) {
         const a = b * x;
 
         return task(
-            `${lg(a)}-${lg("x")}=${lg(b)}`,
+            `${log(a)}-${log("x")}=${log(b)}`,
             `x=${x}`,
             "Vid subtraktion av logaritmer divideras argumenten."
         );
