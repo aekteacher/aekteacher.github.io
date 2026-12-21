@@ -31,3 +31,8 @@ aside label {
         grid-template-columns: 1fr;
     }
 }
+
+#solution {
+    white-space: pre-line;
+    line-height: 1.8;
+}

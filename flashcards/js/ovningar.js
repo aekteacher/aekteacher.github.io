@@ -600,6 +600,302 @@ function makePower(level) {
  * - dubbelrot
  * - inga reella rötter
  */
+ 
+ /**
+ * Skapar en stegvis lösning till ax² + bx + c = 0.
+ *
+ * Väljer metod i följande ordning:
+ * 1. b = 0: kvadratrot
+ * 2. c = 0: nollproduktmetoden
+ * 3. Enkel faktorisering
+ * 4. pq-formeln
+ *
+ * Om a != 1 normaliseras ekvationen först,
+ * utom när en enklare specialmetod används.
+ */
+function explainQuadratic(a, b, c, roots = null) {
+
+    const zero = rat(0);
+    const one = rat(1);
+
+    const steps = [];
+
+    // Skapa matematik som MathJax kan rendera.
+    const math = expression =>
+        `\\(${expression}\\)`;
+
+    // Formatera negativa tal inom parenteser.
+    const par = value =>
+        value.n < 0
+            ? `\\left(${fmt(value)}\\right)`
+            : fmt(value);
+
+    // Visa den ursprungliga ekvationen.
+    steps.push(
+        `Utgå från ${math(polynomial(a, b, c))}.`
+    );
+
+    /* =========================================
+       FALL 1: b = 0
+       ========================================= */
+
+    if (eq(b, zero)) {
+
+        // ax² + c = 0
+        // x² = -c/a
+        const xSquared = div(neg(c), a);
+
+        steps.push(
+            "Isolera kvadrattermen."
+        );
+
+        steps.push(
+            math(`x^2=${fmt(xSquared)}`)
+        );
+
+        if (xSquared.n < 0) {
+
+            steps.push(
+                "Högerledet är negativt. " +
+                "Ett reellt tal i kvadrat kan inte " +
+                "vara negativt."
+            );
+
+            steps.push(
+                "**Ingen reell lösning.**"
+            );
+
+        } else if (xSquared.n === 0) {
+
+            steps.push(
+                "Dra roten ur båda leden."
+            );
+
+            steps.push(math("x=0"));
+
+        } else {
+
+            steps.push(
+                "Dra roten ur båda leden. " +
+                "Kom ihåg både positiv och negativ rot."
+            );
+
+            steps.push(
+                math(
+                    `x=\\pm\\sqrt{${fmt(xSquared)}}`
+                )
+            );
+        }
+
+        return steps.join("\n\n");
+    }
+
+    /* =========================================
+       FALL 2: c = 0
+       ========================================= */
+
+    if (eq(c, zero)) {
+
+        // ax² + bx = 0
+        // x(ax+b) = 0
+        steps.push(
+            "Bryt ut den gemensamma faktorn x."
+        );
+
+        steps.push(
+            math(
+                `x\\left(${fmt(a)}x` +
+                `${b.n < 0 ? "" : "+"}` +
+                `${fmt(b)}\\right)=0`
+            )
+        );
+
+        steps.push(
+            "Använd nollproduktmetoden. " +
+            "Minst en faktor måste vara noll."
+        );
+
+        steps.push(
+            math(
+                `x=0\\quad\\text{eller}\\quad` +
+                `${fmt(a)}x` +
+                `${b.n < 0 ? "" : "+"}` +
+                `${fmt(b)}=0`
+            )
+        );
+
+        const otherRoot = div(neg(b), a);
+
+        steps.push(
+            math(
+                `x=0\\quad\\text{eller}\\quad` +
+                `x=${fmt(otherRoot)}`
+            )
+        );
+
+        return steps.join("\n\n");
+    }
+
+    /* =========================================
+       NORMALISERING: a != 1
+       ========================================= */
+
+    const p = div(b, a);
+    const q = div(c, a);
+
+    if (!eq(a, one)) {
+
+        steps.push(
+            `Dividera hela ekvationen med ${math(fmt(a))}.`
+        );
+
+        steps.push(
+            math(
+                polynomial(one, p, q)
+            )
+        );
+    }
+
+    /* =========================================
+       FALL 3: ENKEL FAKTORISERING
+       ========================================= */
+
+    // Faktorisera bara när rötterna är små heltal.
+    const simpleRoots =
+        roots &&
+        roots.length === 2 &&
+        roots.every(root =>
+            root.d === 1 &&
+            Math.abs(root.n) <= 10
+        );
+
+    if (simpleRoots) {
+
+        const [r, s] = roots;
+
+        steps.push(
+            "Sök två tal vars summa är " +
+            math(fmt(neg(p))) +
+            " och vars produkt är " +
+            math(fmt(q)) + "."
+        );
+
+        steps.push(
+            "Faktorisera ekvationen."
+        );
+
+        steps.push(
+            math(
+                `\\left(x-${par(r)}\\right)` +
+                `\\left(x-${par(s)}\\right)=0`
+            )
+        );
+
+        steps.push(
+            "Använd nollproduktmetoden."
+        );
+
+        steps.push(
+            math(
+                `x=${fmt(r)}\\quad\\text{eller}\\quad` +
+                `x=${fmt(s)}`
+            )
+        );
+
+        return steps.join("\n\n");
+    }
+
+    /* =========================================
+       FALL 4: pq-FORMELN
+       ========================================= */
+
+    steps.push(
+        "Använd pq-formeln:"
+    );
+
+    steps.push(
+        math(
+            "x=-\\frac{p}{2}\\pm" +
+            "\\sqrt{\\left(\\frac{p}{2}\\right)^2-q}"
+        )
+    );
+
+    const halfP = div(p, rat(2));
+
+    const discriminantPart = sub(
+        mul(halfP, halfP),
+        q
+    );
+
+    steps.push(
+        `Här är ${math(`p=${fmt(p)}`)} ` +
+        `och ${math(`q=${fmt(q)}`)}.`
+    );
+
+    steps.push(
+        math(
+            `x=-\\frac{${par(p)}}{2}\\pm` +
+            `\\sqrt{\\left(\\frac{${par(p)}}{2}\\right)^2` +
+            `-${par(q)}}`
+        )
+    );
+
+    steps.push(
+        math(
+            `x=${fmt(neg(halfP))}\\pm` +
+            `\\sqrt{${fmt(discriminantPart)}}`
+        )
+    );
+
+    if (discriminantPart.n < 0) {
+
+        steps.push(
+            "Uttrycket under rottecknet är negativt. " +
+            "Ekvationen saknar reella lösningar."
+        );
+
+    } else if (discriminantPart.n === 0) {
+
+        steps.push(
+            "Rotuttrycket är noll, alltså finns en dubbelrot."
+        );
+
+        steps.push(
+            math(`x=${fmt(neg(halfP))}`)
+        );
+
+    } else {
+
+        steps.push(
+            "Beräkna båda lösningarna med plus " +
+            "respektive minus framför rotuttrycket."
+        );
+
+        if (roots && roots.length === 2) {
+
+            steps.push(
+                math(
+                    `x=${fmt(roots[0])}` +
+                    `\\quad\\text{eller}\\quad` +
+                    `x=${fmt(roots[1])}`
+                )
+            );
+
+        } else {
+
+            steps.push(
+                math(
+                    `x=${fmt(neg(halfP))}\\pm` +
+                    `\\sqrt{${fmt(discriminantPart)}}`
+                )
+            );
+        }
+    }
+
+    return steps.join("\n\n");
+}
+
+
 function makeQuadratic(level) {
 
     /**
@@ -631,6 +927,8 @@ function makeQuadratic(level) {
     let answer;
     let explain;
 
+	let roots = null;
+	
     if (kind === "none") {
 
         // Konstruera en ekvation utan reella rötter.
@@ -662,6 +960,8 @@ function makeQuadratic(level) {
                 ? r
                 : value(level);
 
+		roots = [r, s];
+		
         // Utveckla a(x-r)(x-s).
         b = neg(mul(a, add(r, s)));
         c = mul(a, mul(r, s));
@@ -670,22 +970,14 @@ function makeQuadratic(level) {
         answer = eq(r, s)
             ? `x=${fmt(r)}`
             : `x=${fmt(r)}\\quad\\text{eller}\\quad x=${fmt(s)}`;
-
-        // Förklaring med matematik i löpande text.
-        explain =
-			level === 1
-				? `memorisera: \\(a(x-r)(x-s)=0\\), ` +
-				  `med \\(r=${fmt(r)}\\) och \\(s=${fmt(s)}\\).`
-				: `Faktorisera: \\(a(x-r)(x-s)=0\\), ` +
-				  `med \\(r=${fmt(r)}\\) och \\(s=${fmt(s)}\\).`;
     }
 
-    return {
-        name: "Andragradsekvationer",
-        q: polynomial(a, b, c),
-        answer,
-        explain
-    };
+	return {
+		name: "Andragradsekvationer",
+		q: polynomial(a, b, c),
+		answer: answer,
+		explain: explainQuadratic(a, b, c, roots)
+	};
 }
 
 
